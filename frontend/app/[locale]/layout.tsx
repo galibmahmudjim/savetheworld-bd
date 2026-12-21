@@ -85,7 +85,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <LocaleProvider locale={params.locale}>
-      <div lang={LOCALE_TAGS[params.locale]}>
+      <div className="locale-root" lang={LOCALE_TAGS[params.locale]}>
     <Providers images={images}>
       {/*
         These two elements are in-flow spacers that hold the place of the

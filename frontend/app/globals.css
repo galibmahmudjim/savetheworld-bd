@@ -207,6 +207,17 @@ body {
   z-index: -100;
 }
 
+/*
+  The locale wrapper exists only to carry `lang` on the content subtree. Left
+  as a normal block it became the single flex child of `.homepage-layout`,
+  which is `align-items: center`, so the whole page collapsed to min-content
+  width. `display: contents` takes it out of the box tree entirely; `lang`
+  still inherits, because inheritance follows the DOM rather than the boxes.
+*/
+.locale-root {
+  display: contents;
+}
+
 .site-main {
   width: 100%;
   flex: 1 0 auto;
