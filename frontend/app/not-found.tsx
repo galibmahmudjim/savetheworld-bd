@@ -8,7 +8,7 @@ export default function NotFound() {
         The page you are looking for does not exist or has moved.
       </p>
       <Link
-        href="/Main"
+        href="/main"
         className="rounded-lg bg-[#23336A] px-5 py-2 font-semibold text-white hover:opacity-90"
       >
         Back to the portal

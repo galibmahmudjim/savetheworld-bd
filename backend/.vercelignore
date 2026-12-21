@@ -1,0 +1,13 @@
+# The repo-root .gitignore does not apply here: when `backend/` is the Vercel
+# project root, the CLI looks for ignore rules in this directory. Without this
+# file the 159MB film is uploaded and the deploy fails on Vercel's 100MB
+# per-file limit.
+#
+# Video is served from object storage in production — see
+# storage/videos/README.md and VIDEO_PUBLIC_BASE_URL.
+storage/videos/
+
+node_modules
+dist
+.env
+.env.*

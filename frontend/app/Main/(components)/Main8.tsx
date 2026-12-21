@@ -11,7 +11,7 @@ const IMAGES = [
 const Main8 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="Microplastics Facts"
     bullets={[
       "Plastics below 5 millimetres in size are classified as “microplastics.”",

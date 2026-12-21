@@ -32,7 +32,7 @@ const Main10 = () => (
         note="Share of the country’s plastic industries by location."
       />
     }
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="Global Action Against Plastic Pollution"
   >
     <p className="slide__lead">

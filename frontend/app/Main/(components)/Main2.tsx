@@ -11,7 +11,7 @@ const IMAGES = [
 const Main2 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     lead={
       <p>
         Plastic pollution poses a serious threat to the environment, wildlife,

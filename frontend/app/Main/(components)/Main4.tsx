@@ -11,7 +11,7 @@ const IMAGES = [
 const Main4 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="Plastic is not biodegradable"
     bullets={[
       "Plastic bags last for 20 years",

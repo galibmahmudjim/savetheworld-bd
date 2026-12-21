@@ -52,23 +52,25 @@ export default function BarChart({ title, data, unit = "", note }: Props) {
     const el = figureRef.current;
     if (!el) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) {
-      setActive(true);
-      setProgress(1);
-      return;
-    }
-
     const slideSlot = el.closest(".slide-slot");
+    let frame1 = 0;
+    let frame2 = 0;
 
     const triggerAnimation = () => {
-      setActive(true);
+      window.cancelAnimationFrame(frame1);
+      window.cancelAnimationFrame(frame2);
+      setActive(false);
       setProgress(0);
+      frame1 = window.requestAnimationFrame(() => {
+        frame2 = window.requestAnimationFrame(() => {
+          setActive(true);
+        });
+      });
     };
 
     const resetAnimation = () => {
+      window.cancelAnimationFrame(frame1);
+      window.cancelAnimationFrame(frame2);
       setActive(false);
       setProgress(0);
     };
@@ -88,7 +90,11 @@ export default function BarChart({ title, data, unit = "", note }: Props) {
         attributes: true,
         attributeFilter: ["class"],
       });
-      return () => observer.disconnect();
+      return () => {
+        window.cancelAnimationFrame(frame1);
+        window.cancelAnimationFrame(frame2);
+        observer.disconnect();
+      };
     }
 
     const io = new IntersectionObserver(
@@ -98,22 +104,18 @@ export default function BarChart({ title, data, unit = "", note }: Props) {
           io.disconnect();
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.1 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      window.cancelAnimationFrame(frame1);
+      window.cancelAnimationFrame(frame2);
+      io.disconnect();
+    };
   }, []);
 
   useEffect(() => {
     if (!active) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) {
-      setProgress(1);
-      return;
-    }
 
     let rafId = 0;
     const duration = 900;

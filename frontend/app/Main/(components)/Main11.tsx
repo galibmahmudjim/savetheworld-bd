@@ -29,7 +29,7 @@ const Main11 = () => (
         note="Share of branded plastic waste attributed to each company."
       />
     }
-    readMoreHref="/Home"
+    readMoreHref="/home"
     lead={
       <p>
         Primarily, middle-income and low-income countries suffer from the

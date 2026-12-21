@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Slide from "@/components/slides/Slide";
-import { imageUrl, videoUrl } from "@/lib/api";
+import { videoUrl } from "@/lib/api";
 
 /**
  * The "শুদ্ধ বাতাস" story film.
@@ -18,7 +18,6 @@ import { imageUrl, videoUrl } from "@/lib/api";
  */
 
 const VIDEO_ID = "shuddho-batash-bangla";
-const POSTER_IMAGE_ID = "kids-poster";
 
 const ShuddhoBatashVideo = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -62,7 +61,7 @@ const ShuddhoBatashVideo = () => {
             preload="metadata"
             width={1920}
             height={1080}
-            poster={imageUrl(POSTER_IMAGE_ID)}
+            poster="/images/kids/shuddho-batash-poster.png"
             src={videoUrl(VIDEO_ID)}
           >
             আপনার ব্রাউজারে HTML5 ভিডিও চলে না।

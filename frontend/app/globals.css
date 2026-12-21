@@ -117,15 +117,59 @@ body {
 }
 
 /* Honour the OS setting globally rather than per-component. */
+/*
+  Reduced motion: remove movement, not life.
+
+  This previously collapsed every animation and transition to 0.01ms, which
+  honoured the preference but left the site looking frozen — nothing faded,
+  nothing responded. What the setting actually asks for is the removal of
+  large positional movement (the slides, scales and parallax that trigger
+  vestibular discomfort), not the removal of all feedback.
+
+  So: transforms are dropped and the entrance animations become plain
+  cross-fades, while hover and state transitions keep a short duration so
+  controls still acknowledge input.
+*/
+@keyframes fade-in-only {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 240ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 160ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Entrances fade in place rather than rising, sliding or growing. */
+  .slide__figure,
+  .slide__copy>*,
+  .slide-deck__controls,
+  .HomeBody,
+  .options__panel,
+  #navbar.animationroot,
+  #navcontainer.animationnav {
+    animation-name: fade-in-only !important;
+  }
+
+  /* No positional movement on the scroll-driven chrome. */
+  #navcontainer.moveinnav,
+  #navcontainer.moveoutnav,
+  #center-header.movein,
+  #center-header.moveout,
+  #right-header.movein,
+  #right-header.moveout {
+    animation-name: fade-in-only !important;
   }
 }
 

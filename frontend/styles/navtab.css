@@ -350,6 +350,31 @@
   animation: moveInNav var(--d-slow) var(--ease-out) forwards;
 }
 
+@media screen and (min-width: 768px) {
+  #navcontainer.moveinnav .nav {
+    width: min(1060px, calc(100% - 12vw - 140px));
+    margin-left: calc(max(6vw, (100% - 1280px) / 2) + 140px);
+    margin-right: auto;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1100px) {
+  #navcontainer.moveinnav .nav {
+    width: calc(100% - 12vw - 110px);
+    margin-left: calc(6vw + 110px);
+    margin-right: 6vw;
+  }
+
+  .nav .nav-link {
+    font-size: clamp(0.7rem, 0.45rem + 0.5vw, 0.9rem);
+    padding: 0 0.2rem;
+  }
+
+  .nav-item {
+    padding: 0 0.2rem;
+  }
+}
+
 #navcontainer.moveoutnav {
   animation: moveOutNav var(--d-slow) var(--ease-out) forwards;
 }
@@ -369,11 +394,15 @@
   */
   .nav-container {
     position: fixed;
-    top: auto;
+    top: var(--header-h);
     width: 100%;
     z-index: 1000;
     visibility: visible;
     animation: none !important;
+  }
+
+  .nav-container.moveinnav {
+    top: 12px;
   }
 
   .NavigationMenuRoot,

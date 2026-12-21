@@ -10,7 +10,7 @@ const IMAGES = [
 const Main6 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="COVID-19 & Plastic"
   >
     <p className="slide__lead">

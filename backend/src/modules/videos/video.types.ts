@@ -59,10 +59,12 @@ export type VideoResource = {
   durationSeconds: number;
   posterUrl: string | null;
   mimeType: string;
-  bytes: number;
+  /** Null when the bytes are hosted externally; see `publicUrl`. */
+  bytes: number | null;
   tags: readonly VideoTag[];
   credit: VideoCredit | null;
-  updatedAt: string;
+  /** Null when the bytes are hosted externally. */
+  updatedAt: string | null;
 };
 
 /** A resolved file ready to be streamed. */

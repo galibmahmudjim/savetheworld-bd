@@ -31,7 +31,7 @@ const Main5 = () => (
         note="Share of global plastic production."
       />
     }
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="Global Top Plastic Producers"
     bullets={[
       "China: ~30% of the world’s plastic demand",

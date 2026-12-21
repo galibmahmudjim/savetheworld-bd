@@ -12,7 +12,7 @@ const HomeMain = () => (
   <Slide
     images={IMAGES}
     priority
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="Save The World, Bangladesh"
     lead={
       <p>

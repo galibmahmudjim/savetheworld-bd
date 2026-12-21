@@ -1,6 +1,7 @@
 import { API_PREFIX, env } from "../../config/index.js";
 import { HttpError } from "../../core/http-error.js";
 import { fileUrlFor as imageFileUrlFor } from "../images/image.service.js";
+import { mimeTypeFor } from "./video.mime.js";
 import * as repository from "./video.repository.js";
 import type {
   VideoFile,
@@ -19,6 +20,35 @@ export function fileUrlFor(id: string): string {
 }
 
 async function toResource(record: VideoRecord): Promise<VideoResource> {
+  /*
+    An externally hosted record has no local file. Calling resolveFile on one
+    throws "missing from storage", which turned the whole collection endpoint
+    into a 404 the moment the video moved to object storage. Size and
+    modification time are genuinely unknown here without a second request, so
+    they are reported as null rather than guessed at.
+  */
+  const external = externalUrlFor(record);
+  if (external) {
+    return {
+      id: record.id,
+      url: fileUrlFor(record.id),
+      title: record.title,
+      language: record.language,
+      description: record.description,
+      width: record.width,
+      height: record.height,
+      durationSeconds: record.durationSeconds,
+      posterUrl: record.posterImageId
+        ? imageFileUrlFor(record.posterImageId)
+        : null,
+      mimeType: mimeTypeFor(record.file) ?? "application/octet-stream",
+      bytes: null,
+      tags: record.tags,
+      credit: record.credit ?? null,
+      updatedAt: null,
+    };
+  }
+
   const file = await repository.resolveFile(record);
 
   return {

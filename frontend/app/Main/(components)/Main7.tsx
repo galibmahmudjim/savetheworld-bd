@@ -11,7 +11,7 @@ const IMAGES = [
 const Main7 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="River Pollution Soars from Plastics"
   >
     <p className="slide__lead">

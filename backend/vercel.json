@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
+    "src/app.ts": {
+      "includeFiles": "storage/images/**"
+    },
     "src/server.ts": {
       "includeFiles": "storage/images/**"
     }

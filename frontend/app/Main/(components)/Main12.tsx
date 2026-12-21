@@ -10,7 +10,7 @@ const IMAGES = [
 const Main12 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     title="Recycling"
     lead={<p>Includes Waste to Energy (WtE) and waste to products.</p>}
     bullets={[

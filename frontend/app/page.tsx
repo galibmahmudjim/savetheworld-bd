@@ -6,5 +6,5 @@ import { redirect } from "next/navigation";
  * the empty `<div>` wrapped in a `<Suspense>` that used to live here.
  */
 export default function RootPage() {
-  redirect("/Main");
+  redirect("/main");
 }

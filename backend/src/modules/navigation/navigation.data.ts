@@ -10,7 +10,7 @@ import type { NavItem } from "./navigation.types.js";
 export const navigation: readonly NavItem[] = [
   {
     label: "Home",
-    href: "/Home",
+    href: "/home",
     sections: [
       { label: "About Plastics", index: 1 },
       { label: "Plastic Waste", index: 2 },
@@ -21,7 +21,7 @@ export const navigation: readonly NavItem[] = [
   },
   {
     label: "Plastic Threat",
-    href: "/Plastic-threat",
+    href: "/plastic-threat",
     sections: [
       { label: "Effect on Environment", index: 1 },
       { label: "Air Pollution", index: 2 },
@@ -35,7 +35,7 @@ export const navigation: readonly NavItem[] = [
   },
   {
     label: "Facts & Figures",
-    href: "/Facts&Figs",
+    href: "/facts-and-figures",
     sections: [
       { label: "Global plastic waste generation", index: 1 },
       { label: "Plastic in Bangladesh Statistics", index: 2 },
@@ -45,7 +45,7 @@ export const navigation: readonly NavItem[] = [
   },
   {
     label: "3R",
-    href: "/3R",
+    href: "/3r",
     sections: [
       { label: "Reduce", index: 1 },
       { label: "Countries banned plastic", index: 2 },
@@ -55,11 +55,11 @@ export const navigation: readonly NavItem[] = [
       { label: "Solutions to tackle plastic waste", index: 6 },
     ],
   },
-  { label: "Kids’ Corner", href: "/Kidscorner1", sections: [] },
+  { label: "Kids’ Corner", href: "/kids", sections: [] },
   { label: "Media", href: "/media", sections: [] },
   {
     label: "FAQ",
-    href: "/FAQ",
+    href: "/faq",
     sections: [
       { label: "Our Missions", index: 1 },
       { label: "Who we are?", index: 2 },

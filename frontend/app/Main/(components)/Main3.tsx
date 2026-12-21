@@ -11,7 +11,7 @@ const IMAGES = [
 const Main3 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     bullets={[
       "More than 80% of plastic waste ends up inland",
       "Only around 10% of total world plastic is recycled",

@@ -77,7 +77,7 @@ const Headers = ({ site }: { site: SiteResource }): JSX.Element => {
       }`}
     >
       <div className="header-1">
-        <Link href="/Main" className="left h-full" aria-label={`${site.name} — home`}>
+        <Link href="/main" className="left h-full" aria-label={`${site.name} — home`}>
           <ApiImage
             id={IMAGE.logoWordmark}
             className="logo h-[100%]"

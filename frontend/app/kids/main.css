@@ -111,6 +111,19 @@
 @media (max-width: 900px) {
   .slide__card.kids-story-card--split {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .kids-stage--side {
+    min-height: 160px;
+    max-height: 200px;
+    height: auto;
+  }
+
+  .kids-char {
+    height: 180px;
+    max-height: 180px;
   }
 }
 

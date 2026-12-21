@@ -1,4 +1,4 @@
-import { createApp } from "./app.js";
+import app from "./app.js";
 import { API_PREFIX, env } from "./config/index.js";
 
 /**
@@ -7,8 +7,6 @@ import { API_PREFIX, env } from "./config/index.js";
  * Without the signal handlers below, `docker stop` or a Ctrl-C would drop
  * in-flight image streams mid-response instead of letting them finish.
  */
-const app = createApp();
-
 const server = app.listen(env.PORT, env.HOST, () => {
   const address = server.address();
   const port = typeof address === "object" && address ? address.port : env.PORT;

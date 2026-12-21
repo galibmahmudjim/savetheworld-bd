@@ -22,7 +22,7 @@ const BackButton = () => {
     if (hasInAppHistory) {
       router.back();
     } else {
-      router.push("/Main");
+      router.push("/main");
     }
   };
 
@@ -39,7 +39,7 @@ const BackButton = () => {
       </button>
 
       <Link
-        href="/Main"
+        href="/main"
         className="back-pill back-pill--home"
         aria-label="Go to main presentation"
       >

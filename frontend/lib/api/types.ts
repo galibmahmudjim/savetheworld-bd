@@ -97,8 +97,10 @@ export type ApiVideo = {
   durationSeconds: number;
   posterUrl: string | null;
   mimeType: string;
-  bytes: number;
+  /** Null when the bytes are hosted externally (object storage). */
+  bytes: number | null;
   tags: readonly VideoTag[];
   credit: ImageCredit | null;
-  updatedAt: string;
+  /** Null when the bytes are hosted externally. */
+  updatedAt: string | null;
 };

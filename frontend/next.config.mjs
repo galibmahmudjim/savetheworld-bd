@@ -70,10 +70,16 @@ const nextConfig = {
   },
 
   async redirects() {
+    /*
+      Only the root redirect lives here. The old mixed-case paths are mapped in
+      middleware.ts instead: `source` here is matched case-insensitively, so a
+      rule from "/Main" to "/main" also matches "/main" and sends it back to
+      itself, which made every renamed route redirect forever.
+    */
     return [
       {
         source: "/",
-        destination: "/Main",
+        destination: "/main",
         permanent: true,
       },
     ];

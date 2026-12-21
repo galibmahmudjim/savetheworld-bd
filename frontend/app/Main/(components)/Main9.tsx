@@ -10,7 +10,7 @@ const IMAGES = [
 const Main9 = () => (
   <Slide
     images={IMAGES}
-    readMoreHref="/Home"
+    readMoreHref="/home"
     lead={
       <p>
         Plastic contributes up to 5,000 times more to global warming than carbon
