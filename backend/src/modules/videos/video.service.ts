@@ -1,4 +1,4 @@
-import { API_PREFIX } from "../../config/index.js";
+import { API_PREFIX, env } from "../../config/index.js";
 import { HttpError } from "../../core/http-error.js";
 import { fileUrlFor as imageFileUrlFor } from "../images/image.service.js";
 import * as repository from "./video.repository.js";
@@ -59,11 +59,38 @@ export async function getVideo(id: string): Promise<VideoResource> {
   return toResource(record);
 }
 
-/** Resolves the file behind an id, for the byte-serving endpoint. */
-export async function getVideoFile(id: string): Promise<VideoFile> {
+/**
+ * Where a record's bytes actually live.
+ *
+ * `redirect` when the file is hosted externally, `file` when it is on this
+ * machine's disk. The byte endpoint branches on this, which is what lets the
+ * same code run locally (filesystem) and on a serverless platform with no
+ * persistent storage (Firebase Storage, GCS, S3).
+ */
+export type VideoTarget =
+  | { kind: "redirect"; url: string }
+  | { kind: "file"; file: VideoFile };
+
+function externalUrlFor(record: VideoRecord): string | null {
+  if (record.publicUrl) return record.publicUrl;
+
+  const base = env.VIDEO_PUBLIC_BASE_URL;
+  if (!base) return null;
+
+  return `${base.replace(/\/+$/, "")}/${encodeURIComponent(record.file)}`;
+}
+
+/** Resolves the bytes behind an id, for the byte-serving endpoint. */
+export async function getVideoTarget(id: string): Promise<VideoTarget> {
   const record = repository.findRecord(id);
   if (!record) {
     throw HttpError.notFound(`No video with id "${id}".`);
   }
-  return repository.resolveFile(record);
+
+  const url = externalUrlFor(record);
+  if (url) {
+    return { kind: "redirect", url };
+  }
+
+  return { kind: "file", file: await repository.resolveFile(record) };
 }

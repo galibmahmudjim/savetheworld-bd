@@ -31,3 +31,39 @@ Pick whichever fits the host:
   those two files; nothing else in the module, and nothing in the frontend,
   needs to know. Note that whatever serves the bytes must honour `Range`
   requests, or seeking breaks and iOS Safari will not start playback.
+
+## Hosting the bytes elsewhere
+
+On a platform with no persistent disk (Vercel, Cloud Run), the files cannot
+live here. Point the API at object storage instead — no code change:
+
+```bash
+VIDEO_PUBLIC_BASE_URL=https://storage.googleapis.com/<bucket>/videos
+```
+
+`GET /videos/:id/file` then answers `302` with a `Location` header, and the
+browser makes its range requests directly against that origin. For a URL that
+does not follow `<prefix>/<filename>` — Firebase's download links carry a
+token — set `publicUrl` on the record in `src/modules/videos/video.catalog.ts`
+instead; it wins over the prefix.
+
+### Firebase Storage
+
+```bash
+npm i -g firebase-tools
+firebase login
+firebase init storage          # pick the project
+```
+
+Upload through the console (Storage → Upload file) or with `gsutil`, then take
+the file's **Download URL** and set it as `publicUrl` on the catalog record.
+Firebase Storage honours `Range`, so seeking works.
+
+Make the object publicly readable, or the player gets a 403. In the Firebase
+console that is Storage → Rules:
+
+```
+match /videos/{file} {
+  allow read: if true;
+}
+```

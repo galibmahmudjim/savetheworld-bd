@@ -46,7 +46,22 @@ export async function detail(_req: Request, res: Response): Promise<void> {
  */
 export async function file(_req: Request, res: Response): Promise<void> {
   const { id } = validated<VideoIdParams>(res);
-  const video = await service.getVideoFile(id);
+  const target = await service.getVideoTarget(id);
+
+  // Hosted elsewhere: hand the browser the real location and let it make its
+  // own range requests straight to that origin. Streaming 159MB through this
+  // service would otherwise be pure relay cost, and on a serverless platform
+  // it would not work at all.
+  if (target.kind === "redirect") {
+    res.setHeader(
+      "Cache-Control",
+      `public, max-age=${env.VIDEO_CACHE_MAX_AGE}, stale-while-revalidate=86400`,
+    );
+    res.redirect(302, target.url);
+    return;
+  }
+
+  const video = target.file;
 
   res.setHeader("Content-Type", video.mimeType);
   res.setHeader(

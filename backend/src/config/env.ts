@@ -50,6 +50,14 @@ const envSchema = z.object({
   /** `Cache-Control: max-age` in seconds for video bytes. */
   VIDEO_CACHE_MAX_AGE: z.coerce.number().int().min(0).default(60 * 60 * 24 * 30),
 
+  /**
+   * Prefix for externally hosted video, e.g.
+   * `https://storage.googleapis.com/<bucket>/videos`. When set, `/file`
+   * redirects to `<prefix>/<file>` for any record without its own
+   * `publicUrl`. Leave empty to stream from the local filesystem.
+   */
+  VIDEO_PUBLIC_BASE_URL: z.string().url().optional(),
+
   /** `Cache-Control: max-age` in seconds for JSON content responses. */
   CONTENT_CACHE_MAX_AGE: z.coerce.number().int().min(0).default(300),
 

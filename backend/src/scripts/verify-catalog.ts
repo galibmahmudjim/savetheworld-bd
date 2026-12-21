@@ -92,6 +92,12 @@ async function main(): Promise<void> {
   const videosReferenced = new Set<string>();
 
   for (const record of videoCatalog) {
+    // A record served from object storage has no local file to check, and on a
+    // serverless deployment there is no storage directory at all.
+    if (record.publicUrl || env.VIDEO_PUBLIC_BASE_URL) {
+      continue;
+    }
+
     videosReferenced.add(record.file);
 
     if (!videosOnDisk.has(record.file)) {

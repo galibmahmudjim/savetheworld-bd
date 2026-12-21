@@ -34,6 +34,17 @@ export type VideoRecord = {
   posterImageId?: string;
   tags: readonly VideoTag[];
   credit?: VideoCredit;
+  /**
+   * Absolute URL to the bytes when they are hosted outside this service
+   * (Firebase Storage, GCS, S3, any CDN). Set it and `/file` redirects there
+   * instead of streaming from disk, which is what makes the service
+   * deployable to a platform with no persistent filesystem.
+   *
+   * Whatever serves the URL must honour `Range` requests, or seeking breaks
+   * and iOS Safari will not begin playback. Firebase Storage, GCS and S3 all
+   * do.
+   */
+  publicUrl?: string;
 };
 
 /** What `GET /videos` and `GET /videos/:id` return. */
