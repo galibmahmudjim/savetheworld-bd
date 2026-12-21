@@ -1,0 +1,523 @@
+/*
+  Primary navigation.
+
+  Replaces ~790 lines in which the same scroll keyframes and rules were
+  restated across seven breakpoint ranges that differed only by font-size. The
+  labels size fluidly now, so one set of keyframes serves every width.
+
+  Behavioural class hooks kept intact for components/navtab.tsx:
+    .nav-container        fixed shell
+      .visible .widthnav  applied once the entrance has run
+      .animationnav       entrance fade
+      .moveinnav          scrolled  (compact, raised)
+      .moveoutnav         at top    (full width)
+    #navbar.animationroot entrance slide-up
+    #navbarlist           .widthgrow / .widthshrink
+    .nav-caret, .nav-mobile-toggle, .mobile-open
+*/
+
+.nav-container {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+}
+
+.nav-container.visible {
+  visibility: visible;
+}
+
+.nav-container.widthnav {
+  width: 100%;
+  left: 0;
+}
+
+.NavigationMenuRoot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  z-index: 100;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.NavigationMenuList {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  list-style: none;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------- bar -- */
+
+/*
+  Was a hard-edged navy block with 2px white dividers between every item. Now a
+  floating bar: one rounded surface, a soft navy shadow, and hairline
+  separators that read as grouping rather than as borders.
+*/
+.nav {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+  background: linear-gradient(135deg, #1b2d5f 0%, #111c3d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0 0.35rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+
+.nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 6px 5px;
+  border-radius: 10px;
+  background: transparent;
+  transition: background-color var(--d-fast) var(--ease-out),
+    box-shadow var(--d-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.nav-item:hover::before {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The current page reads as a raised pill, echoing the language switcher. */
+.nav-item.is-active::before {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-item.is-active .nav-link {
+  color: var(--navy-700);
+}
+
+.nav-item.is-active:hover .nav-link {
+  color: var(--navy-900);
+}
+
+.nav-item.is-active .nav-caret::before {
+  color: var(--navy-700);
+}
+
+/* Label and caret sit above the pill. */
+.nav .nav-link,
+.nav-caret {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item:first-child {
+  border-top-left-radius: var(--r-md);
+  border-bottom-left-radius: var(--r-md);
+}
+
+.nav-item:last-child {
+  border-right: 0;
+  border-top-right-radius: var(--r-md);
+  border-bottom-right-radius: var(--r-md);
+}
+
+.nav .nav-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.3rem;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.1;
+  font-size: clamp(0.78rem, 0.44rem + 0.7vw, 1.25rem);
+  transition: color var(--d-fast) var(--ease-out);
+}
+
+.nav .nav-link:hover {
+  color: var(--teal-300);
+}
+
+.nav .nav-link:focus-visible {
+  outline: 2px solid var(--teal-300);
+  outline-offset: 0;
+  border-radius: var(--r-sm);
+}
+
+/* ----------------------------------------------------------------- caret -- */
+
+.nav-caret {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+  position: relative;
+}
+
+.nav-caret::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out);
+}
+
+.nav-item:hover .nav-caret::before {
+  color: var(--teal-300);
+}
+
+.dropdown.show>.nav-caret::before {
+  transform: translateY(10%) rotate(-135deg);
+  color: var(--teal-300);
+}
+
+.nav-caret:focus-visible {
+  outline: 2px solid var(--teal-300);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* -------------------------------------------------------------- dropdown -- */
+
+/*
+  Was a navy panel with white text, square against a navy bar, so its edges
+  were invisible. A light card separates cleanly from the bar and reads faster.
+*/
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: max(100%, 255px);
+  margin-top: 10px;
+  padding: 0.45rem;
+  border: 1px solid rgba(19, 29, 59, 0.08);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-lg);
+  font-size: unset;
+
+  /* Animated open/close rather than an instant display swap. */
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity var(--d-fast) var(--ease-out),
+    transform var(--d-fast) var(--ease-out),
+    visibility 0s linear var(--d-fast);
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity var(--d-mid) var(--ease-out),
+    transform var(--d-mid) var(--ease-spring), visibility 0s;
+}
+
+/* Keep the right-hand menus from running off the edge of the window. */
+.nav-item:nth-last-child(-n + 2) .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 0;
+  border-radius: var(--r-sm);
+  font-size: unset;
+  background: transparent;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+
+.dropdown-item:hover {
+  background: rgba(17, 163, 163, 0.1);
+}
+
+.nav_drop {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--r-sm);
+  color: var(--navy-700);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color var(--d-fast) var(--ease-out);
+}
+
+.nav_drop:hover {
+  color: var(--teal-600);
+}
+
+.nav_drop:focus-visible {
+  outline: 2px solid var(--teal-500);
+  outline-offset: -2px;
+}
+
+/* ---------------------------------------------------------------- motion -- */
+
+@keyframes navSlideUp {
+  from {
+    transform: translateY(160%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes navFadeIn {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}
+
+/*
+  Scroll handover: the bar lifts towards the top of the window and narrows.
+  One keyframe pair, instead of the same pair repeated per breakpoint.
+*/
+@keyframes moveInNav {
+  from {
+    top: var(--header-h);
+  }
+
+  to {
+    top: 10px;
+  }
+}
+
+@keyframes moveOutNav {
+  from {
+    top: 10px;
+  }
+
+  to {
+    top: var(--header-h);
+  }
+}
+
+#navcontainer.animationnav {
+  top: var(--header-h);
+  animation: navFadeIn var(--d-slow) var(--ease-out) both;
+}
+
+#navbar.animationroot {
+  animation: navSlideUp var(--d-slow) var(--ease-spring) both;
+}
+
+#navcontainer.moveinnav {
+  animation: moveInNav var(--d-slow) var(--ease-out) forwards;
+}
+
+#navcontainer.moveoutnav {
+  animation: moveOutNav var(--d-slow) var(--ease-out) forwards;
+}
+
+/* ----------------------------------------------------------------- phone -- */
+
+/* Hidden on pointer layouts, where hover already opens the menus. */
+.nav-mobile-toggle {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+
+  /*
+    The narrowest rule in the old file was max-width:1080px -- a small laptop --
+    so phones were served seven horizontal items and the bar could not fit.
+  */
+  .nav-container {
+    position: fixed;
+    top: auto;
+    width: 100%;
+    z-index: 1000;
+    visibility: visible;
+    animation: none !important;
+  }
+
+  .NavigationMenuRoot,
+  #navbarlist {
+    width: 100%;
+    display: block;
+    position: relative;
+    animation: none !important;
+  }
+
+  .nav-mobile-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    /* 44px is the minimum comfortable touch target. */
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 1rem;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: var(--navy-700);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+
+  .nav-mobile-toggle:focus-visible {
+    outline: 2px solid var(--teal-500);
+    outline-offset: 2px;
+  }
+
+  .nav-mobile-toggle__bar {
+    display: block;
+    height: 2px;
+    width: 100%;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform var(--d-mid) var(--ease-out),
+      opacity var(--d-fast) var(--ease-out);
+  }
+
+  .nav-mobile-toggle.is-open .nav-mobile-toggle__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-mobile-toggle.is-open .nav-mobile-toggle__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-mobile-toggle.is-open .nav-mobile-toggle__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  #navbarround {
+    display: none;
+    flex-direction: column;
+    height: auto;
+    margin: 0.5rem 1rem;
+    padding: 0.25rem 0;
+    border-radius: var(--r-md);
+    max-height: calc(100vh - 12rem);
+    overflow-y: auto;
+  }
+
+  #navbarround.mobile-open {
+    display: flex;
+  }
+
+  .nav-item {
+    width: 100%;
+    flex: none;
+    border-right: 0;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    justify-content: space-between !important;
+    padding: 0 0.75rem;
+  }
+
+  .nav-item:last-child {
+    border-bottom: 0;
+  }
+
+  .nav .nav-link {
+    flex: 1 1 auto;
+    padding: 0.85rem 0.25rem;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  /* The pill marker is square-cornered in the vertical list, so the current
+     page is marked with a leading accent bar instead. */
+  .nav-item.is-active::before {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+
+  .nav-item.is-active .nav-link {
+    color: #fff;
+    box-shadow: inset 3px 0 0 var(--teal-300);
+  }
+
+  .nav-item.is-active .nav-caret::before {
+    color: var(--teal-300);
+  }
+
+  /*
+    Bootstrap absolutely positions dropdowns; inside a vertical list they have
+    to push the list open rather than float over it.
+  */
+  .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    width: 100%;
+    float: none;
+    margin: 0 0 0.5rem;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .dropdown-menu:not(.show) {
+    display: none;
+  }
+
+  .nav {
+    height: auto;
+    width: auto;
+    margin: 0.5rem 1rem;
+  }
+}
+
+/* Bar height is driven by the shared chrome token so the in-flow spacer in
+   app/layout.tsx and the fixed bar can never drift apart. */
+.nav {
+  height: var(--nav-h);
+}
+
+/*
+  One width system for the whole page. The content card is `max-width: 1280px`
+  inside a wrapper with 6% side padding, so the bar matches that exactly and
+  the two stay aligned at every viewport width and in both scroll states.
+*/
+.nav {
+  flex: 0 0 auto;
+  width: min(1280px, calc(100% - 12vw));
+  margin-inline: auto;
+}

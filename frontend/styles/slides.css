@@ -1,0 +1,427 @@
+/*
+  Slide deck design system -- shared by /Main and /Kidscorner1.
+
+  Per-deck differences are expressed as custom properties, so a deck can retune
+  its surface and accent without duplicating a single rule.
+*/
+
+.slide {
+  --slide-surface: var(--surface-veil);
+  --slide-ring: rgba(255, 255, 255, 0.6);
+  --slide-title: var(--navy-700);
+  --slide-body: var(--ink-muted);
+  --slide-accent: var(--teal-600);
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: clamp(0.5rem, 0.2rem + 1.2vw, 1.5rem) 0;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  color: var(--slide-body);
+}
+
+/* ------------------------------------------------------------------ card -- */
+
+.slide__card {
+  width: 100%;
+  max-width: 1280px;
+  height: clamp(460px, 60vh, 560px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 0.8rem + 2.5vw, 3.5rem);
+  padding: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+  border-radius: var(--r-lg);
+  background: var(--slide-surface);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--shadow-lg);
+  overflow: hidden;
+}
+
+@supports (backdrop-filter: blur(6px)) {
+  .slide__card {
+    /* The page gradient carries a bottle watermark; blurring it behind the
+       card keeps body copy legible without hiding the artwork entirely. */
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+}
+
+@media (max-width: 900px) {
+  .slide__card {
+    height: auto;
+    min-height: 540px;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+}
+
+/* ---------------------------------------------------------------- figure -- */
+
+.slide__figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 900px) {
+  .slide__figure {
+    height: auto;
+  }
+}
+
+.slide__figure img {
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+.slide__card:hover .slide__figure img {
+  transform: scale(1.02);
+}
+
+/* ------------------------------------------------------------------ copy -- */
+
+.slide__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.85rem;
+  max-width: 56ch;
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.slide__title {
+  margin: 0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: var(--t-title);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--slide-title);
+  text-wrap: balance;
+}
+
+/* A short rule under the title anchors the copy block. */
+.slide__title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 0.7rem;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--slide-accent) 0%, var(--teal-300) 100%);
+}
+
+.slide__lead {
+  margin: 0;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--slide-body);
+}
+
+.slide__lead p {
+  margin: 0;
+}
+
+/* Bulleted facts, with a teal marker instead of the browser default disc. */
+.slide__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--slide-body);
+}
+
+.slide__list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.slide__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--slide-accent);
+}
+
+/*
+  A labelled control rather than a bare chevron: an unlabelled icon gave no
+  indication of where it led, or that it was interactive at all.
+*/
+.slide__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--slide-accent);
+  color: #fff;
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--d-fast) var(--ease-spring),
+    box-shadow var(--d-fast) var(--ease-out),
+    background-color var(--d-fast) var(--ease-out);
+}
+
+.slide__more:hover {
+  background: var(--teal-500);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.slide__more:active {
+  transform: translateY(0);
+}
+
+.slide__more:focus-visible {
+  outline: 3px solid var(--navy-700);
+  outline-offset: 3px;
+}
+
+.slide__more svg {
+  transition: transform var(--d-fast) var(--ease-spring);
+}
+
+.slide__more:hover svg {
+  transform: translateX(3px);
+}
+
+/* Attribution required by some image licences. */
+.slide__credit {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  z-index: 1;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--r-sm);
+  background: rgba(18, 26, 54, 0.45);
+  color: #fff;
+  font-size: 0.7rem;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity var(--d-fast) var(--ease-out);
+}
+
+.slide__credit:hover,
+.slide__credit:focus-visible {
+  opacity: 1;
+}
+
+/* ------------------------------------------------- figure-only variant ---- */
+
+.slide__card--figure-only {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.slide__figure--natural {
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide__figure--natural img {
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ------------------------------------------------------------ deck chrome - */
+
+.slide-deck {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  flex: 1;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: clamp(1rem, 2vh, 2rem);
+}
+
+/*
+  Simple, clean prev/next controls below the slide.
+*/
+.slide-deck__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: clamp(0.9rem, 0.6rem + 1vw, 1.5rem);
+}
+
+@supports (backdrop-filter: blur(6px)) {
+  .slide-deck__controls {
+    backdrop-filter: blur(10px);
+  }
+}
+
+.slide-deck__nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  color: #fff;
+  background: var(--navy-700);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--d-fast) var(--ease-spring),
+    background-color var(--d-fast) var(--ease-out),
+    box-shadow var(--d-fast) var(--ease-out);
+}
+
+.slide-deck__nav:hover {
+  background: var(--navy-500);
+  transform: scale(1.07);
+  box-shadow: var(--shadow-md);
+}
+
+.slide-deck__nav:active {
+  transform: scale(0.95);
+}
+
+.slide-deck__nav:focus-visible {
+  outline: 3px solid var(--teal-500);
+  outline-offset: 3px;
+}
+
+.slide-deck__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0.35rem;
+  list-style: none;
+}
+
+.slide-deck__dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--navy-200);
+  cursor: pointer;
+  transition: width var(--d-mid) var(--ease-spring),
+    background-color var(--d-mid) var(--ease-out);
+}
+
+.slide-deck__dot:hover {
+  background: var(--navy-500);
+}
+
+.slide-deck__dot:focus-visible {
+  outline: 2px solid var(--teal-500);
+  outline-offset: 3px;
+}
+
+.slide-deck__dot[aria-current="true"] {
+  width: 28px;
+  background: var(--navy-700);
+}
+
+/* ---------------------------------------------------------------- motion -- */
+
+/*
+  Content arrives in sequence rather than all at once: figure, then title, then
+  body. `--i` carries the stagger index, so one keyframe serves every part.
+*/
+@keyframes slide-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.slide-slot:not(.is-active) .slide__card {
+  animation: none;
+  opacity: 0;
+}
+
+.slide-slot.is-active .slide__card {
+  animation: card-enter var(--d-slow) var(--ease-out) both;
+}
+
+.slide-slot:not(.is-active) .slide__figure,
+.slide-slot:not(.is-active) .slide__copy>* {
+  animation: none;
+  opacity: 0;
+}
+
+.slide-slot.is-active .slide__figure,
+.slide-slot.is-active .slide__copy>* {
+  animation: slide-rise var(--d-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 90ms);
+}
+
+.slide__figure {
+  --i: 0;
+}
+
+.slide__copy>*:nth-child(1) {
+  --i: 1;
+}
+
+.slide__copy>*:nth-child(2) {
+  --i: 2;
+}
+
+.slide__copy>*:nth-child(3) {
+  --i: 3;
+}
+
+.slide__copy>*:nth-child(4) {
+  --i: 4;
+}

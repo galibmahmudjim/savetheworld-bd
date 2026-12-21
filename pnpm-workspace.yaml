@@ -1,0 +1,12 @@
+packages:
+  - frontend
+  - backend
+
+# esbuild ships a prebuilt binary that its postinstall script puts in place;
+# tsx (the backend's dev runner) cannot start without it.
+# sharp is the native image codec Next.js uses to resize and re-encode. Several
+# figures in the catalog are 8-15MB PNGs, so the pure-JS fallback is not a
+# realistic substitute in production.
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

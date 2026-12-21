@@ -1,0 +1,413 @@
+.HomeBody {
+  width: 100%;
+  padding: clamp(0.75rem, 0.5rem + 1vw, 1.5rem) 6% clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  animation: contentRise var(--d-slow) var(--ease-out) both;
+}
+
+.HomeBody .box-container {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 55vh;
+  margin-top: clamp(0.75rem, 0.4rem + 1.2vw, 1.75rem) !important;
+  padding: clamp(1.25rem, 0.75rem + 2vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex: 1;
+  background: var(--surface-veil) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--shadow-lg);
+}
+
+.HomeBody .body {
+  background-color: transparent;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  color: var(--ink);
+  margin: 0;
+  padding: 0;
+}
+
+.HomeBody .body .Description {
+  width: 100%;
+  font-size: var(--t-lead);
+  text-align: left;
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  line-height: 1.65;
+  animation: contentRise var(--d-slow) var(--ease-out) 60ms both;
+}
+
+.HomeBody .body .contains {
+  width: 100%;
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.75rem;
+  font-weight: 400;
+  font-size: var(--t-body);
+  text-align: left;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  animation: contentRise var(--d-slow) var(--ease-out) 120ms both;
+}
+
+ul {
+  margin-bottom: 0;
+}
+
+.ulHome {
+  list-style-type: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.checkmarks {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-direction: row;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+
+.checkmarks > svg {
+  flex: 0 0 auto;
+  margin-top: 0.25rem;
+  color: var(--teal-600);
+}
+
+.checkmarks p,
+.checkmarks div {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.more {
+  width: 100%;
+  padding: 0.25rem 0 0.5rem;
+  margin-top: 0.25rem;
+  font-size: var(--t-body);
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.more p {
+  margin: 0 0 0.75rem;
+  line-height: 1.65;
+}
+
+.more p:last-child {
+  margin-bottom: 0;
+}
+
+.paragraph {
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  margin: 0.5rem 0 0;
+}
+
+.titled {
+  font-size: var(--t-display);
+  font-weight: 800;
+  color: var(--navy-700);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0 0 1rem;
+}
+
+.titled::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 0.75rem;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--teal-500) 0%, var(--teal-300) 100%);
+}
+
+.subsubsection {
+  font-size: var(--t-lead);
+  font-weight: 700;
+  margin: 0.5rem 0 0.75rem;
+  color: var(--navy-700);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.sub {
+  width: 100%;
+  font-size: var(--t-lead);
+  text-align: left;
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.back {
+  display: flex;
+  width: 100%;
+  position: relative;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 0 0 1.25rem;
+}
+
+.back-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--surface-line);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--navy-700);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--d-fast) var(--ease-spring),
+    background-color var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out),
+    box-shadow var(--d-fast) var(--ease-out);
+}
+
+.back-pill--home {
+  padding-left: 0.85rem;
+  background: rgba(15, 157, 158, 0.1);
+  border-color: rgba(15, 157, 158, 0.22);
+  color: var(--teal-600);
+}
+
+.back-pill__homeIcon {
+  font-size: 1rem;
+}
+
+.back-pill:hover {
+  background: #ffffff;
+  color: var(--teal-600);
+  transform: translateX(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.back-pill:focus-visible {
+  outline: 2px solid var(--teal-500);
+  outline-offset: 2px;
+}
+
+.back-pill__icon {
+  font-size: 1.1rem;
+  transition: transform var(--d-fast) var(--ease-spring);
+}
+
+.back-pill:hover .back-pill__icon {
+  transform: translateX(-2px);
+}
+
+.kalpurush {
+  font-family: 'Kalpurush', sans-serif !important;
+}
+
+@keyframes contentRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .HomeBody,
+  .HomeBody .body .Description,
+  .HomeBody .body .contains {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Accordion — design refresh.
+
+   The headings were non-focusable <div onClick> handlers and the body was
+   swapped in with a ternary, so panels snapped open with no transition. They
+   are disclosure buttons now, and the panel animates to its natural height
+   via grid-template-rows, which max-height guesswork cannot do accurately.
+   --------------------------------------------------------------------------- */
+
+.HomeBody .box-container {
+      background: var(--surface-veil);
+      border-radius: var(--r-lg);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), var(--shadow-md);
+}
+
+@supports (backdrop-filter: blur(10px)) {
+      .HomeBody .box-container {
+            backdrop-filter: blur(14px) saturate(1.1);
+      }
+}
+
+.HomeBody .body .titled {
+      font-family: var(--font-inter), system-ui, sans-serif;
+      font-size: var(--t-display);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--navy-700);
+      text-wrap: balance;
+}
+
+.HomeBody .body .Description {
+      font-size: var(--t-lead);
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--ink-muted);
+      text-align: left;
+}
+
+.options {
+      width: 100%;
+      scroll-margin-top: calc(var(--nav-h) + 2.5rem);
+      border-radius: var(--r-md);
+      border: 1px solid var(--surface-line);
+      background: rgba(255, 255, 255, 0.56);
+      overflow: hidden;
+      transition: background-color var(--d-fast) var(--ease-out),
+            border-color var(--d-fast) var(--ease-out),
+            box-shadow var(--d-fast) var(--ease-out);
+}
+
+.options+.options {
+      margin-top: 0;
+}
+
+.options:hover {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(15, 157, 158, 0.25);
+}
+
+.options.is-open {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(15, 157, 158, 0.35);
+      box-shadow: inset 4px 0 0 var(--teal-500), var(--shadow-md);
+}
+
+/* The disclosure control fills the row so the whole header is the hit area. */
+.h4Sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      margin: 0;
+      padding: clamp(0.75rem, 0.5rem + 0.6vw, 1.1rem) clamp(0.85rem, 0.6rem + 0.7vw, 1.4rem);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-inter), system-ui, sans-serif;
+      font-size: var(--t-lead);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy-700);
+      transition: color var(--d-fast) var(--ease-out);
+}
+
+.h4Sub:hover {
+      color: var(--teal-600);
+}
+
+.h4Sub:focus-visible {
+      outline: 3px solid var(--teal-500);
+      outline-offset: -3px;
+      border-radius: var(--r-md);
+}
+
+/* Headings for the three FAQ entries whose body is commented out upstream. */
+.h4Sub--static {
+      cursor: default;
+      color: var(--ink-soft);
+}
+
+.h4Sub__icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: var(--r-pill);
+      background: rgba(17, 163, 163, 0.12);
+      color: var(--teal-600);
+      transition: background-color var(--d-fast) var(--ease-out),
+            transform var(--d-mid) var(--ease-spring);
+}
+
+.h4Sub:hover .h4Sub__icon {
+      background: rgba(17, 163, 163, 0.2);
+}
+
+.options.is-open .h4Sub__icon {
+      transform: rotate(180deg);
+}
+
+/* 0fr -> 1fr animates to the content's own height. */
+.options__panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows var(--d-mid) var(--ease-out),
+            visibility 0s linear var(--d-mid);
+}
+
+.options.is-open .options__panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows var(--d-mid) var(--ease-out), visibility 0s;
+}
+
+.options__panelInner {
+      overflow: hidden;
+      min-height: 0;
+}
+
+.options.is-open .options__panelInner {
+      padding: 0 clamp(0.85rem, 0.6rem + 0.7vw, 1.4rem) clamp(0.85rem, 0.6rem + 0.7vw, 1.3rem);
+}

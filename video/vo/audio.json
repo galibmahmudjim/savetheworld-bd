@@ -1,0 +1,103 @@
+{
+  "_comment": "Music, ambience and spot effects for shuddho-batash. Cue times are absolute seconds in the finished film. Scene starts come from the xfade offsets in assemble.js: 01-title 0.0, 02-dadi 17.0, 03-jangjal 71.8, 04-heroes 146.9, 05-whirlwind 202.4, 06-return 279.2, 07-sunset 322.2. Beat times inside a scene come from the span() ranges in film.js.",
+  "film": "shuddho-batash.mp4",
+  "duration": 354.2,
+
+  "music": [
+    {
+      "id": "m1-village",
+      "cue": "scenes 1-2 — golden-hour courtyard, Dadi begins",
+      "at": 0.0, "out": 72.8, "gain": 0.32,
+      "fade_in": 2.0, "fade_out": 2.5,
+      "file": "beds/m1-village.mp3"
+    },
+    {
+      "id": "m2-menace",
+      "cue": "scene 3 — the foul river, জঞ্জাল rises",
+      "at": 71.3, "out": 147.9, "gain": 0.34,
+      "fade_in": 3.0, "fade_out": 2.5,
+      "file": "beds/m2-menace.mp3"
+    },
+    {
+      "id": "m3-heroic",
+      "cue": "scene 4 — শুদ্ধ and দীপ্তি arrive",
+      "at": 146.4, "out": 203.4, "gain": 0.28,
+      "fade_in": 1.5, "fade_out": 2.0,
+      "file": "beds/m3-heroic.mp3"
+    },
+    {
+      "id": "m4-climax",
+      "cue": "scene 5 — the whirlwind, then triumph",
+      "at": 202.0, "out": 280.2, "gain": 0.26,
+      "fade_in": 1.5, "fade_out": 2.5,
+      "file": "beds/m4-climax.mp3"
+    },
+    {
+      "id": "m5-cleanup",
+      "cue": "scene 6 — back in the courtyard, the cleanup",
+      "at": 279.0, "out": 323.2, "gain": 0.27,
+      "fade_in": 2.0, "fade_out": 2.0,
+      "file": "beds/m5-cleanup.mp3"
+    },
+    {
+      "id": "m6-sunset",
+      "cue": "scene 7 — sunset rise and end card",
+      "at": 321.7, "out": 354.2, "gain": 0.8,
+      "fade_in": 2.5, "fade_out": 5.0,
+      "file": "beds/m6-sunset.mp3"
+    }
+  ],
+
+  "ambience": [
+    {
+      "id": "a1-village-open",
+      "cue": "courtyard, scenes 1-2",
+      "at": 0.0, "out": 72.3, "gain": 4.0,
+      "fade_in": 2.0, "fade_out": 2.0, "loop": true,
+      "file": "beds/a1-village.mp3"
+    },
+    {
+      "id": "a2-foulriver",
+      "cue": "the polluted riverbank, scenes 3-4",
+      "at": 71.8, "out": 203.0, "gain": 1.2,
+      "fade_in": 2.5, "fade_out": 3.0, "loop": true,
+      "file": "beds/a2-foulriver.mp3"
+    },
+    {
+      "id": "a3-clearriver",
+      "cue": "the water runs clear again, late scene 5",
+      "at": 252.4, "out": 280.0, "gain": 1.5,
+      "fade_in": 4.0, "fade_out": 3.0, "loop": true,
+      "file": "beds/a3-clearriver.mp3"
+    },
+    {
+      "id": "a1-village-close",
+      "cue": "courtyard again, scenes 6-7",
+      "at": 279.2, "out": 354.2, "gain": 4.0,
+      "fade_in": 3.0, "fade_out": 6.0, "loop": true,
+      "file": "beds/a1-village.mp3"
+    }
+  ],
+
+  "sfx": [
+    { "id": "thunder",   "at": 76.0,  "gain": 0.45, "file": "sfx/thunder.mp3",   "cue": "cloudy sky over the dead river" },
+    { "id": "bubbles",   "at": 92.5,  "gain": 0.4, "file": "sfx/bubbles.mp3",   "cue": "water starts to stir (rise begins t=25 => 96.8)" },
+    { "id": "eruption",  "at": 96.4,  "gain": 0.7, "file": "sfx/eruption.mp3",  "cue": "he bursts out of the river" },
+    { "id": "roar",      "at": 102.4, "gain": 0.65, "file": "sfx/roar.mp3",      "cue": "lands and roars; ground-shake at rise>0.75 => 102.8" },
+    { "id": "stomp-1",   "at": 118.0, "gain": 0.55, "file": "sfx/stomp.mp3",     "cue": "stalks downstream (walk t=46-64 => 117.8-135.8)" },
+    { "id": "stomp-2",   "at": 124.5, "gain": 0.55, "file": "sfx/stomp.mp3",     "cue": "second step" },
+    { "id": "stomp-3",   "at": 131.0, "gain": 0.55, "file": "sfx/stomp.mp3",     "cue": "third step" },
+    { "id": "whoosh",    "at": 147.2, "gain": 0.6, "file": "sfx/whoosh.mp3",    "cue": "heroes slide in (inS t=0.5-6 => 147.4)" },
+    { "id": "pinwheel",  "at": 166.4, "gain": 6.0, "file": "sfx/pinwheel.mp3",  "cue": "pinwheel spins up and glows (pinSpin t=20-40 => 166.9)" },
+    { "id": "blast",     "at": 204.2, "gain": 0.65, "file": "sfx/blast.mp3",     "cue": "first strike (camera burst t=2-7 => 204.4)" },
+    { "id": "whirlwind", "at": 205.0, "gain": 0.28, "file": "sfx/whirlwind.mp3", "cue": "the whirlwind itself (whirl t=0-6 => 202.4-208.4)" },
+    { "id": "litter",    "at": 210.0, "gain": 0.4, "file": "sfx/litter.mp3",    "cue": "litter arcs into the baskets (vacuum t=6-48 => 208.4-250.4)" },
+    { "id": "clang",     "at": 250.6, "gain": 1.2, "file": "sfx/clang.mp3",     "cue": "the bucket mask flies off (maskFly t=48-56 => 250.4)" },
+    { "id": "sparkle",   "at": 252.6, "gain": 0.6, "file": "sfx/sparkle.mp3",   "cue": "sun breaks through, lilies open (sunBreak t=50 => 252.4)" },
+    { "id": "highfive",  "at": 270.2, "gain": 0.45, "file": "sfx/highfive.mp3",  "cue": "the high-five, just after the cheer (hi5 t=64-70 => 266.4-272.4)" },
+    { "id": "applause",  "at": 280.2, "gain": 1.8, "file": "sfx/applause.mp3",  "cue": "the courtyard applauds (cheer t=1-5 => 280.2-284.2)" },
+    { "id": "bottles",   "at": 311.2, "gain": 0.4, "file": "sfx/bottles.mp3",   "cue": "bottles into the basket (basketFill t=32-36 => 311.2)" },
+    { "id": "sweep",     "at": 313.5, "gain": 3.2, "file": "sfx/sweep.mp3",     "cue": "the courtyard is swept clean (cleaned t=34-44 => 313.2)" },
+    { "id": "breeze",    "at": 330.0, "gain": 3.3, "file": "sfx/breeze.mp3",    "cue": "evening breeze, the pinwheel turns" }
+  ]
+}

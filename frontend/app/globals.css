@@ -1,0 +1,355 @@
+/*
+  The five @radix-ui/colors stylesheets that used to be imported here defined
+  hundreds of CSS variables (--indigo-1 ... --violet-12). Not one of them was
+  referenced by any component, so they were shipped to every visitor for
+  nothing. Brand colour now lives in tailwind.config.ts as real tokens.
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Served from the app's own /font directory instead of hotlinking National
+  Geographic's asset
+  CDN, which the site does not control and which can start returning 403/404 at
+  any time. Only the formats actually present in the repo are referenced.
+*/
+@font-face {
+  font-display: swap;
+  font-family: GeoEditMedium;
+  src: url("/font/geographeditweb-medium.woff") format("woff"),
+    url("/font/geographeditweb-medium.eot?#iefix") format("embedded-opentype");
+}
+
+/*
+  These were still the Next.js starter variables, and the dark-mode block was an
+  active bug: it flipped the text to white while `.homepage-layout` keeps its
+  fixed light-to-navy gradient regardless, giving white text on a pale
+  background for anyone with a dark-mode device. The site has one fixed light
+  palette, so the override is gone and the base colour is stated plainly.
+*/
+body {
+  color: theme("colors.brand.900");
+  background-color: theme("colors.sky.veil");
+  -webkit-font-smoothing: antialiased;
+}
+
+
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/*
+  Site chrome geometry.
+
+  The header and the nav bar are both `position: fixed`, so the document flow
+  has to reserve their height explicitly. It previously did not: the in-flow
+  spacer was `h-[19vh]` while `.header` is 21vh tall, and the <nav> wrapper
+  reserved nothing at all against a 50px bar. That left the top 68px of every
+  page sitting underneath the navigation. These tokens are the single source of
+  truth for both the fixed elements and the spacers that hold their place.
+*/
+:root {
+  --header-h: clamp(96px, 14vh, 136px);
+  --nav-h: 54px;
+  --chrome-h: calc(var(--header-h) + var(--nav-h));
+
+  /* --- Palette -----------------------------------------------------------
+     Navy carries the institutional identity; teal is the accent that marks
+     anything interactive, so a link or control never has to rely on the same
+     colour as body copy to read as clickable. */
+  --ink: #131d3b;
+  --ink-muted: #445172;
+  --ink-soft: #667394;
+
+  --navy-950: #0c142d;
+  --navy-900: #121c3c;
+  --navy-700: #1e2f63;
+  --navy-500: #394e91;
+  --navy-200: #b9c5e6;
+
+  --teal-600: #0b7a7b;
+  --teal-500: #0f9d9e;
+  --teal-400: #25bebb;
+  --teal-300: #7fe0dd;
+
+  --surface: #ffffff;
+  --surface-veil: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --surface-line: rgba(19, 29, 59, 0.09);
+
+  /* --- Elevation ---------------------------------------------------------
+     Three steps only. Shadows are navy-tinted rather than black so they sit
+     on the blue background instead of greying it. */
+  --shadow-sm: 0 1px 2px rgba(12, 20, 45, 0.06),
+    0 3px 10px -3px rgba(12, 20, 45, 0.11);
+  --shadow-md: 0 6px 16px -6px rgba(12, 20, 45, 0.16),
+    0 18px 40px -16px rgba(12, 20, 45, 0.24);
+  --shadow-lg: 0 14px 28px -12px rgba(12, 20, 45, 0.24),
+    0 34px 70px -28px rgba(12, 20, 45, 0.42);
+
+  /* --- Radii -------------------------------------------------------------- */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  /* --- Type scale ---------------------------------------------------------
+     Fluid, so one declaration covers every breakpoint instead of the seven
+     media-query blocks these files used to carry. */
+  --t-display: clamp(1.75rem, 1.15rem + 2.4vw, 3.1rem);
+  --t-title: clamp(1.35rem, 0.95rem + 1.5vw, 2.2rem);
+  --t-lead: clamp(1rem, 0.88rem + 0.55vw, 1.25rem);
+  --t-body: clamp(0.95rem, 0.88rem + 0.32vw, 1.1rem);
+  --t-small: clamp(0.8rem, 0.76rem + 0.16vw, 0.9rem);
+
+  /* --- Motion -------------------------------------------------------------
+     One vocabulary for the whole site. `--ease-out` for things entering,
+     `--ease-spring` for anything the user directly actuated. */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.26, 0.64, 1);
+  --d-fast: 160ms;
+  --d-mid: 260ms;
+  --d-slow: 420ms;
+}
+
+/* Honour the OS setting globally rather than per-component. */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --header-h: clamp(80px, 11vh, 108px);
+    --nav-h: 56px;
+  }
+}
+
+.head {
+  height: 25vh;
+}
+
+.homepage-layout {
+  background:
+    radial-gradient(1200px 600px at 14% 8%, rgba(127, 224, 221, 0.22), transparent 60%),
+    radial-gradient(1000px 580px at 88% 18%, rgba(255, 255, 255, 0.55), transparent 62%),
+    linear-gradient(
+      175deg,
+      #eef6fb 0%,
+      #d6e8f6 26%,
+      #9dc4e4 56%,
+      #2b4a85 84%,
+      #111e42 100%
+    );
+  background-attachment: fixed;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  align-items: center;
+  z-index: -100;
+}
+
+.site-main {
+  width: 100%;
+  flex: 1 0 auto;
+  min-height: calc(100vh - var(--chrome-h));
+  min-height: calc(100dvh - var(--chrome-h));
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-div {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  justify-content: flex-start;
+  top: 10vh;
+  left: 0;
+  z-index: -99;
+}
+
+.cover-bg {
+  width: auto;
+  height: 50%;
+  position: relative;
+  /* object-fit: cover; */
+  opacity: 1;
+  z-index: -99;
+  /* filter: blur(8px); */
+
+}
+
+.cover-bg-rev {
+  width: auto;
+
+  height: 50%;
+  position: relative;
+  /* object-fit: cover; */
+  opacity: 1;
+  z-index: -99;
+  transform: scaleY(-1);
+  /* filter: blur(8px); */
+
+}
+
+.background-container {
+
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  justify-items: flex-start;
+  height: 100vh;
+  width: 100vw;
+  z-index: -100;
+}
+
+.background {
+  /*
+    Served by the REST API like every other image. A relative URL is what makes
+    that possible from a stylesheet, which cannot read an env var: Next.js
+    proxies /api/v1/* to the backend, so this resolves same-origin.
+    The id is `bottle-outline` in the image catalog.
+  */
+  background-image: url("/api/v1/images/bottle-outline/file");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  width: 60vw;
+  height: 60vh;
+  top: 20vh;
+  position: relative;
+  opacity: 0.14;
+  filter: grayscale(100%) blur(2px);
+  z-index: -100;
+}
+
+
+.background::after {
+  background-repeat: no-repeat;
+  background-image: inherit;
+  background-position: center;
+  content: "";
+  bottom: -85%;
+  width: inherit;
+  height: inherit;
+  transform: rotateX(180deg);
+  position: absolute;
+  filter: grayscale(100%) blur(2px);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  z-index: -100;
+}
+/* ----------------------------------------------------------------- footer -- */
+
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: clamp(2.25rem, 1.2rem + 3vw, 3.75rem) 0 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    180deg,
+    rgba(12, 20, 45, 0.35) 0%,
+    rgba(12, 20, 45, 0.72) 100%
+  );
+  color: #fff;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .site-footer {
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Same width system as the nav bar and the content card. */
+.site-footer__inner {
+  width: min(1280px, calc(100% - 12vw));
+  margin-inline: auto;
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.site-footer__head {
+  margin: 0 0 1rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-300);
+}
+
+.site-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.site-footer__link {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  font-size: var(--t-body);
+  transition: color var(--d-fast) var(--ease-out);
+}
+
+.site-footer__link:hover {
+  color: var(--teal-300);
+}
+
+.site-footer__link:focus-visible {
+  outline: 2px solid var(--teal-300);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+.site-footer__address {
+  font-style: normal;
+  font-size: var(--t-body);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.site-footer__address p {
+  margin: 0.35rem 0 0;
+}
+
+.site-footer__social {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer__social.is-static {
+  opacity: 0.75;
+  font-size: var(--t-body);
+}
+
+.site-footer__legal {
+  margin: clamp(2rem, 1rem + 2vw, 3rem) 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: var(--t-small);
+  color: rgba(255, 255, 255, 0.7);
+}

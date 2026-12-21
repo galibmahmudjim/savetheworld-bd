@@ -1,0 +1,523 @@
+@keyframes slideDown {
+      0% {
+            transform: translateY(-100%);
+      }
+
+      100% {
+            transform: translateY(0);
+      }
+}
+
+
+.header {
+      border-style: solid;
+      border-width: 0px 0px 0px 0px;
+      border-color: var(--e-global-color-primary);
+      background: rgba(255, 255, 255, 0.772);
+      transition: var(--background-start-rgb) 0.1s, border 0.3s, border-radius 0.3s, box-shadow 0.3s;
+      margin-top: 0px;
+      padding: 0px 0px 0px 0px;
+      height: var(--header-h);
+      /* 100vw includes the scrollbar, so it overflowed by ~15px on desktop. */
+      width: 100%;
+      padding-left: 6%;
+      padding-right: 6%;
+      overflow: hidden;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      animation: slideDown 0.5s ease-in-out;
+}
+
+.header .header-1 {
+      display: flex;
+      height: 100%;
+      max-width: 1280px;
+      margin-inline: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(0.75rem, 2vw, 2rem);
+      padding-bottom: 0;
+}
+
+.header .header-1 .left {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+}
+
+.header .header-1 .left .logo {
+      display: flex;
+      width: auto;
+      height: 78%;
+      max-height: 92px;
+      min-width: 120px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+}
+
+.header .header-1 .center {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.2rem;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+}
+
+.header .header-1 .center .title-eyebrow {
+      font-family: var(--font-inter), system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-600);
+}
+
+.header .header-1 .center .title-h1 {
+      align-items: start;
+      text-align: left;
+      font-size: clamp(1rem, 0.55rem + 1.05vw, 1.55rem);
+      font-family: var(--font-inter), system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--navy-700);
+      margin-left: 0;
+}
+
+.header .header-1 .right {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.45rem;
+      width: auto;
+      margin: 0;
+}
+
+.header .header-1 .right .right-logos {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+}
+
+.header .header-1 .right .right-lang {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+}
+
+.header .header-1 .right .duewu {
+      margin: 0;
+      width: auto;
+      height: clamp(36px, 4.5vh, 52px);
+      min-width: 96px;
+}
+
+.header .header-1 .right .du {
+      margin-top: 15px;
+      /* width: 50%; */
+      width: 45%;
+      height: 100%;
+      min-width: 55px;
+      margin-left: 0px;
+      cursor: pointer;
+}
+
+.header .header-1 .right .du:hover {
+      transform: scale(1.1);
+      transition: transform 0.3s;
+}
+
+.header .header-1 .right .ewu {
+      /* width: 57%; */
+      width: 50%;
+      min-width: 65px;
+      margin-left: 0px;
+      padding-bottom: 10%;
+      cursor: pointer;
+}
+
+
+
+.header .header-1 .right .ewu:hover {
+      transform: scale(1.1);
+      transition: transform 0.3s;
+}
+
+
+
+.menuTab {
+      display: flex;
+      position: relative;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      width: 100vw;
+      padding-right: 40px;
+      padding-left: 30px;
+      margin-left: 0px;
+      font-size: 20px;
+      font-family: var(--font-inter), system-ui, sans-serif;
+      animation: slideDown 0.5s ease-in-out;
+
+}
+
+@keyframes moveIn {
+      0% {
+            transform: translateY(-100%);
+      }
+
+      100% {
+            transform: translateY(0);
+      }
+}
+
+#center-header.movein {
+      animation: moveIn 0.5s ease-in-out 0s forwards;
+}
+
+@keyframes moveOut {
+      0% {
+            transform: translateY(0);
+      }
+
+      100% {
+            transform: translateY(-300%);
+      }
+}
+
+#center-header.moveout {
+      animation: moveOut 0.5s ease-in-out 0s forwards;
+}
+
+
+
+#right-header.movein {
+      animation: moveIn 0.5s ease-in-out 0s forwards;
+}
+
+
+
+#right-header.moveout {
+      animation: moveOut 0.5s ease-in-out 0s forwards;
+}
+
+@media screen and (max-width: 768px) {
+      .fontSize {
+            font-size: 14px;
+      }
+
+}
+
+@media screen and (max-width: 1000px) and (min-width: 768px) {
+      .fontSize {
+            font-size: 15px;
+      }
+
+}
+
+@media screen and (max-width: 1200px) and (min-width: 1000px) {
+      .fontSize {
+            font-size: 16px;
+      }
+
+}
+
+@media screen and (min-width: 1200px) {
+      .fontSize {
+            font-size: 18px;
+      }
+
+}
+
+.banlangicon:hover .banglaselect {
+      display: block;
+}
+
+.banlangicon:hover .banglanoselect {
+      display: none;
+}
+
+.banlangicon .banglanoselect {
+      display: block;
+}
+
+.banlangicon .banglaselect {
+      display: none;
+}
+
+.banlangicon:hover {
+      color: #0131cc;
+}
+
+
+.englangicon:hover .banglaselect {
+      display: block;
+}
+
+.englangicon:hover .banglanoselect {
+      display: none;
+}
+
+.englangicon .banglanoselect {
+      display: block;
+}
+
+.englangicon .banglaselect {
+      display: none;
+}
+
+.englangicon:hover {
+      color: #0131cc;
+}
+/* ---------------------------------------------------------------------------
+   Narrow screens.
+
+   The header is a three-column flex row whose minimum content width is about
+   667px: a 180px-min logo, a 35px nowrap tagline with 40px of padding, and a
+   122px-min university logo. Inside a 390px viewport the right-hand two thirds
+   simply disappeared behind `overflow: hidden` -- the university logos and the
+   language switcher were not reachable at all on a phone.
+
+   Below the mobile breakpoint the decorative tagline steps aside and the two
+   remaining elements are given sizes that fit.
+--------------------------------------------------------------------------- */
+
+@media screen and (max-width: 767px) {
+      .header {
+            padding-left: 16px;
+            padding-right: 16px;
+      }
+
+      .header .header-1 {
+            align-items: center;
+            gap: 10px;
+      }
+
+      .header .header-1 .left .logo {
+            min-width: 0;
+            min-height: 0;
+            width: auto;
+            max-height: 64px;
+      }
+
+      /* Decorative, and there is no room for it beside two logos. */
+      .header .header-1 .center {
+            display: none;
+      }
+
+      .header .header-1 .right {
+            flex: 0 0 auto;
+            margin-top: 0;
+            gap: 4px;
+            width: auto;
+      }
+
+      .header .header-1 .right .duewu {
+            min-width: 0;
+            min-height: 0;
+            width: auto;
+            max-height: 38px;
+            height: auto;
+      }
+
+      .header .header-1 .right>div {
+            height: auto !important;
+            margin-top: 0 !important;
+      }
+
+      .header .header-1 .right .fontSize,
+      .header .header-1 .right .englangicon {
+            font-size: 13px;
+      }
+}
+
+/* Tablet: keep all three columns but stop the tagline from forcing the row
+   wider than the viewport. */
+@media screen and (min-width: 768px) and (max-width: 1100px) {
+      .header .header-1 .center {
+            padding-right: 12px;
+            margin-top: 0;
+      }
+
+      .header .header-1 .center .title-h1 {
+            font-size: 1.05rem;
+            text-align: left;
+      }
+
+      .header .header-1 .left .logo {
+            min-width: 100px;
+            min-height: 0;
+      }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Scrolled state.
+
+   The bar is translucent (rgba(255,255,255,.772)), so once the page scrolled,
+   slide artwork and body copy showed straight through it and collided with the
+   nav labels. Once scrolled it becomes near-opaque with a blur and a soft edge,
+   and gives back some height.
+--------------------------------------------------------------------------- */
+
+.header.is-scrolled {
+      height: calc(var(--nav-h) + 20px);
+      background: #ffffff;
+      box-shadow: 0 10px 24px -20px rgba(16, 24, 56, 0.9);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+      .header.is-scrolled {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+      }
+}
+
+/*
+  `moveOut` translates these by -300% of their own height, which cleared the
+  old 189px header but leaves the tagline showing inside the shorter scrolled
+  bar. Hiding them outright is height-independent.
+*/
+.header.is-scrolled #center-header,
+.header.is-scrolled #right-header {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+}
+
+
+/*
+  In the scrolled bar the nav sits at top:7vh and is painted above the header
+  (z-index 1000 vs 999), so a vertically-centred 100px-min logo was being cut
+  in half by the nav bar. Top-aligning it and capping its height keeps the two
+  clear of each other at every viewport size, without depending on how wide the
+  nav happens to be.
+*/
+.header.is-scrolled .header-1 {
+      align-items: flex-start;
+}
+
+.header.is-scrolled .header-1 .left {
+      align-items: flex-start;
+      height: auto;
+}
+
+.header.is-scrolled .header-1 .left .logo {
+      max-height: 44px;
+      min-width: 0;
+      min-height: 0;
+      width: auto;
+      margin-top: 4px;
+}
+
+/* ---------------------------------------------------------------------------
+   Design refresh
+   --------------------------------------------------------------------------- */
+
+.header {
+      background: rgba(255, 255, 255, 0.84);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 24px -16px rgba(12, 20, 45, 0.25);
+      transition: height var(--d-mid) var(--ease-out),
+            background-color var(--d-mid) var(--ease-out),
+            box-shadow var(--d-mid) var(--ease-out);
+}
+
+@supports (backdrop-filter: blur(10px)) {
+      .header {
+            backdrop-filter: blur(16px) saturate(1.25);
+      }
+}
+
+/*
+  The tagline was 35px/900 in the same navy as the logotype, so it competed
+  with the brand mark instead of supporting it. It reads as a subtitle now.
+*/
+.header .header-1 .center .title-h1 {
+      font-family: var(--font-inter), system-ui, sans-serif;
+      font-size: clamp(0.95rem, 0.5rem + 1vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--navy-700);
+}
+
+.header .header-1 .left .logo {
+      transition: transform var(--d-mid) var(--ease-spring);
+}
+
+.header .header-1 .left:hover .logo {
+      transform: scale(1.03);
+}
+
+/* --- language segmented control ------------------------------------------ */
+
+.lang {
+      position: relative;
+      display: inline-flex;
+      align-items: stretch;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: rgba(22, 32, 63, 0.06);
+      box-shadow: inset 0 0 0 1px var(--surface-line);
+}
+
+.lang__thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--d-mid) var(--ease-spring);
+}
+
+.lang__opt {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 0.35rem 0.75rem;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-source-sans), system-ui, sans-serif;
+      font-size: clamp(0.78rem, 0.7rem + 0.3vw, 0.95rem);
+      font-weight: 700;
+      color: var(--ink-soft);
+      transition: color var(--d-fast) var(--ease-out);
+}
+
+.lang__opt:hover {
+      color: var(--navy-700);
+}
+
+.lang__opt.is-active {
+      color: var(--navy-700);
+}
+
+.lang__opt:focus-visible {
+      outline: 2px solid var(--teal-500);
+      outline-offset: 2px;
+}

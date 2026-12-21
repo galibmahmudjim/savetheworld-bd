@@ -1,0 +1,1646 @@
+{
+ "01": [
+  {
+   "text": "[warmly]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.176
+  },
+  {
+   "text": "আসো",
+   "type": "word",
+   "start": 0.208,
+   "end": 0.373
+  },
+  {
+   "text": "দাদুভাইরা,",
+   "type": "word",
+   "start": 0.4,
+   "end": 1.16
+  },
+  {
+   "text": "বসো...",
+   "type": "word",
+   "start": 1.36,
+   "end": 2.24
+  },
+  {
+   "text": "আজ",
+   "type": "word",
+   "start": 2.32,
+   "end": 2.56
+  },
+  {
+   "text": "তোমাদের",
+   "type": "word",
+   "start": 2.58,
+   "end": 2.92
+  },
+  {
+   "text": "একটা",
+   "type": "word",
+   "start": 2.96,
+   "end": 3.36
+  },
+  {
+   "text": "সত্যি",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.88
+  },
+  {
+   "text": "গল্প",
+   "type": "word",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "শোনাই।",
+   "type": "word",
+   "start": 4.24,
+   "end": 5.12
+  },
+  {
+   "text": "একসময়",
+   "type": "word",
+   "start": 5.2,
+   "end": 6.08
+  },
+  {
+   "text": "আমাদের",
+   "type": "word",
+   "start": 6.16,
+   "end": 6.56
+  },
+  {
+   "text": "গাঁয়ের",
+   "type": "word",
+   "start": 6.64,
+   "end": 6.88
+  },
+  {
+   "text": "নদীগুলা",
+   "type": "word",
+   "start": 6.96,
+   "end": 7.44
+  },
+  {
+   "text": "ছিল",
+   "type": "word",
+   "start": 7.52,
+   "end": 7.92
+  },
+  {
+   "text": "একেবারে",
+   "type": "word",
+   "start": 8.0,
+   "end": 8.64
+  },
+  {
+   "text": "কাঁচের",
+   "type": "word",
+   "start": 8.68,
+   "end": 9.12
+  },
+  {
+   "text": "মতো",
+   "type": "word",
+   "start": 9.2,
+   "end": 9.36
+  },
+  {
+   "text": "পরিষ্কার!",
+   "type": "word",
+   "start": 9.44,
+   "end": 10.48
+  },
+  {
+   "text": "শাপলা",
+   "type": "word",
+   "start": 10.52,
+   "end": 10.88
+  },
+  {
+   "text": "পাতার",
+   "type": "word",
+   "start": 10.933,
+   "end": 11.2
+  },
+  {
+   "text": "নিচে",
+   "type": "word",
+   "start": 11.24,
+   "end": 11.68
+  },
+  {
+   "text": "ছোট",
+   "type": "word",
+   "start": 11.76,
+   "end": 12.0
+  },
+  {
+   "text": "ছোট",
+   "type": "word",
+   "start": 12.08,
+   "end": 12.32
+  },
+  {
+   "text": "পাথরও",
+   "type": "word",
+   "start": 12.4,
+   "end": 12.88
+  },
+  {
+   "text": "স্পষ্ট",
+   "type": "word",
+   "start": 12.96,
+   "end": 13.44
+  },
+  {
+   "text": "দেখা",
+   "type": "word",
+   "start": 13.52,
+   "end": 13.72
+  },
+  {
+   "text": "যাইতো।",
+   "type": "word",
+   "start": 13.76,
+   "end": 14.4
+  }
+ ],
+ "02": [
+  {
+   "text": "[sad]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.064
+  },
+  {
+   "text": "কিন্তু",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.4
+  },
+  {
+   "text": "তারপর",
+   "type": "word",
+   "start": 0.48,
+   "end": 0.88
+  },
+  {
+   "text": "একদিন...",
+   "type": "word",
+   "start": 0.92,
+   "end": 1.88
+  },
+  {
+   "text": "মানুষ",
+   "type": "word",
+   "start": 2.32,
+   "end": 2.72
+  },
+  {
+   "text": "আর",
+   "type": "word",
+   "start": 2.76,
+   "end": 2.88
+  },
+  {
+   "text": "প্রকৃতির",
+   "type": "word",
+   "start": 2.907,
+   "end": 3.44
+  },
+  {
+   "text": "যত্ন",
+   "type": "word",
+   "start": 3.52,
+   "end": 3.84
+  },
+  {
+   "text": "নিলো",
+   "type": "word",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "না।",
+   "type": "word",
+   "start": 4.24,
+   "end": 4.6
+  },
+  {
+   "text": "[dramatically]",
+   "type": "word",
+   "start": 4.8,
+   "end": 4.928
+  },
+  {
+   "text": "যেইখানে-সেইখানে",
+   "type": "word",
+   "start": 4.96,
+   "end": 6.08
+  },
+  {
+   "text": "ফেলা",
+   "type": "word",
+   "start": 6.12,
+   "end": 6.4
+  },
+  {
+   "text": "প্লাস্টিকের",
+   "type": "word",
+   "start": 6.42,
+   "end": 6.96
+  },
+  {
+   "text": "বোতল,",
+   "type": "word",
+   "start": 7.04,
+   "end": 7.56
+  },
+  {
+   "text": "পলিথিন",
+   "type": "word",
+   "start": 7.68,
+   "end": 8.32
+  },
+  {
+   "text": "আর",
+   "type": "word",
+   "start": 8.4,
+   "end": 8.56
+  },
+  {
+   "text": "চিপসের",
+   "type": "word",
+   "start": 8.64,
+   "end": 9.12
+  },
+  {
+   "text": "প্যাকেট",
+   "type": "word",
+   "start": 9.14,
+   "end": 9.44
+  },
+  {
+   "text": "থেইকা",
+   "type": "word",
+   "start": 9.52,
+   "end": 10.16
+  },
+  {
+   "text": "জেগে",
+   "type": "word",
+   "start": 10.24,
+   "end": 10.48
+  },
+  {
+   "text": "উঠলো",
+   "type": "word",
+   "start": 10.52,
+   "end": 10.72
+  },
+  {
+   "text": "এক",
+   "type": "word",
+   "start": 10.8,
+   "end": 10.96
+  },
+  {
+   "text": "ভয়ংকর",
+   "type": "word",
+   "start": 11.04,
+   "end": 11.6
+  },
+  {
+   "text": "শক্তি!",
+   "type": "word",
+   "start": 11.68,
+   "end": 12.32
+  }
+ ],
+ "03": [
+  {
+   "text": "[childlike",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.288
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.336,
+   "end": 0.432
+  },
+  {
+   "text": "[nervous]",
+   "type": "word",
+   "start": 0.48,
+   "end": 0.544
+  },
+  {
+   "text": "দাদি,",
+   "type": "word",
+   "start": 0.56,
+   "end": 1.44
+  },
+  {
+   "text": "ওইটা",
+   "type": "word",
+   "start": 1.52,
+   "end": 1.8
+  },
+  {
+   "text": "কি",
+   "type": "word",
+   "start": 1.84,
+   "end": 2.0
+  },
+  {
+   "text": "ভূত?",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.96
+  }
+ ],
+ "04": [
+  {
+   "text": "[mischievously]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.147
+  },
+  {
+   "text": "[whispers]",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.224
+  },
+  {
+   "text": "ভূতের",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.72
+  },
+  {
+   "text": "চাইতেও",
+   "type": "word",
+   "start": 0.8,
+   "end": 1.36
+  },
+  {
+   "text": "ভয়ানক",
+   "type": "word",
+   "start": 1.44,
+   "end": 2.0
+  },
+  {
+   "text": "রে",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "ভাই...",
+   "type": "word",
+   "start": 2.24,
+   "end": 3.04
+  },
+  {
+   "text": "জঞ্জাল!",
+   "type": "word",
+   "start": 3.12,
+   "end": 4.4
+  }
+ ],
+ "05": [
+  {
+   "text": "[deep",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.096
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.112,
+   "end": 0.144
+  },
+  {
+   "text": "[raspy]",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.224
+  },
+  {
+   "text": "হাহাহা!",
+   "type": "word",
+   "start": 0.24,
+   "end": 1.2
+  },
+  {
+   "text": "আরও",
+   "type": "word",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "ফ্যালো!",
+   "type": "word",
+   "start": 1.76,
+   "end": 2.32
+  },
+  {
+   "text": "আরও!",
+   "type": "word",
+   "start": 2.4,
+   "end": 3.2
+  },
+  {
+   "text": "একটা",
+   "type": "word",
+   "start": 3.24,
+   "end": 3.52
+  },
+  {
+   "text": "চিপসের",
+   "type": "word",
+   "start": 3.56,
+   "end": 4.0
+  },
+  {
+   "text": "প্যাকেট,",
+   "type": "word",
+   "start": 4.02,
+   "end": 4.72
+  },
+  {
+   "text": "একটা",
+   "type": "word",
+   "start": 4.747,
+   "end": 4.96
+  },
+  {
+   "text": "ছোট",
+   "type": "word",
+   "start": 5.04,
+   "end": 5.36
+  },
+  {
+   "text": "বোতল...",
+   "type": "word",
+   "start": 5.4,
+   "end": 6.24
+  },
+  {
+   "text": "দেখতে",
+   "type": "word",
+   "start": 6.28,
+   "end": 6.56
+  },
+  {
+   "text": "দেখতেই",
+   "type": "word",
+   "start": 6.64,
+   "end": 6.92
+  },
+  {
+   "text": "আমি",
+   "type": "word",
+   "start": 6.96,
+   "end": 7.2
+  },
+  {
+   "text": "পুরা",
+   "type": "word",
+   "start": 7.22,
+   "end": 7.52
+  },
+  {
+   "text": "নদীটা",
+   "type": "word",
+   "start": 7.6,
+   "end": 8.0
+  },
+  {
+   "text": "গিইলা",
+   "type": "word",
+   "start": 8.04,
+   "end": 8.24
+  },
+  {
+   "text": "খামু!",
+   "type": "word",
+   "start": 8.32,
+   "end": 8.96
+  },
+  {
+   "text": "[shouting]",
+   "type": "word",
+   "start": 8.973,
+   "end": 9.027
+  },
+  {
+   "text": "কেউ",
+   "type": "word",
+   "start": 9.04,
+   "end": 9.28
+  },
+  {
+   "text": "আমারে",
+   "type": "word",
+   "start": 9.36,
+   "end": 9.6
+  },
+  {
+   "text": "থামাইতে",
+   "type": "word",
+   "start": 9.64,
+   "end": 10.0
+  },
+  {
+   "text": "পারবো",
+   "type": "word",
+   "start": 10.04,
+   "end": 10.24
+  },
+  {
+   "text": "না!",
+   "type": "word",
+   "start": 10.32,
+   "end": 10.8
+  }
+ ],
+ "06": [
+  {
+   "text": "[determined]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.064
+  },
+  {
+   "text": "থামো,",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.64
+  },
+  {
+   "text": "জঞ্জাল!",
+   "type": "word",
+   "start": 0.72,
+   "end": 1.6
+  },
+  {
+   "text": "আমাদের",
+   "type": "word",
+   "start": 1.64,
+   "end": 1.96
+  },
+  {
+   "text": "এই",
+   "type": "word",
+   "start": 2.0,
+   "end": 2.16
+  },
+  {
+   "text": "সুন্দর",
+   "type": "word",
+   "start": 2.2,
+   "end": 2.64
+  },
+  {
+   "text": "নদীতে",
+   "type": "word",
+   "start": 2.72,
+   "end": 3.04
+  },
+  {
+   "text": "তোমার",
+   "type": "word",
+   "start": 3.2,
+   "end": 3.6
+  },
+  {
+   "text": "কোনো",
+   "type": "word",
+   "start": 3.64,
+   "end": 3.84
+  },
+  {
+   "text": "জায়গা",
+   "type": "word",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "নাই!",
+   "type": "word",
+   "start": 4.2,
+   "end": 4.72
+  }
+ ],
+ "07": [
+  {
+   "text": "[deep",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.088
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.096,
+   "end": 0.112
+  },
+  {
+   "text": "[raspy]",
+   "type": "word",
+   "start": 0.12,
+   "end": 0.152
+  },
+  {
+   "text": "[sarcastic]",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.217
+  },
+  {
+   "text": "হাহ!",
+   "type": "word",
+   "start": 0.229,
+   "end": 0.68
+  },
+  {
+   "text": "কেপ-পরা",
+   "type": "word",
+   "start": 0.96,
+   "end": 1.547
+  },
+  {
+   "text": "একটা",
+   "type": "word",
+   "start": 1.573,
+   "end": 1.92
+  },
+  {
+   "text": "পুঁচকে",
+   "type": "word",
+   "start": 1.96,
+   "end": 2.4
+  },
+  {
+   "text": "পোলা",
+   "type": "word",
+   "start": 2.44,
+   "end": 2.8
+  },
+  {
+   "text": "আর",
+   "type": "word",
+   "start": 2.84,
+   "end": 3.04
+  },
+  {
+   "text": "খেলনা",
+   "type": "word",
+   "start": 3.08,
+   "end": 3.4
+  },
+  {
+   "text": "হাতে",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.68
+  },
+  {
+   "text": "মাইয়া?",
+   "type": "word",
+   "start": 3.72,
+   "end": 4.56
+  },
+  {
+   "text": "তোমরা",
+   "type": "word",
+   "start": 4.6,
+   "end": 4.88
+  },
+  {
+   "text": "কী",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.12
+  },
+  {
+   "text": "করবা—আমারে",
+   "type": "word",
+   "start": 5.16,
+   "end": 6.0
+  },
+  {
+   "text": "ঝাঁটা",
+   "type": "word",
+   "start": 6.027,
+   "end": 6.293
+  },
+  {
+   "text": "দিয়া",
+   "type": "word",
+   "start": 6.32,
+   "end": 6.56
+  },
+  {
+   "text": "তাড়াইবা",
+   "type": "word",
+   "start": 6.6,
+   "end": 6.92
+  },
+  {
+   "text": "নাকি?",
+   "type": "word",
+   "start": 6.96,
+   "end": 7.6
+  },
+  {
+   "text": "[laughs]",
+   "type": "word",
+   "start": 7.68,
+   "end": 8.64
+  }
+ ],
+ "08": [
+  {
+   "text": "[childlike",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.02
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.027,
+   "end": 0.04
+  },
+  {
+   "text": "[angry]",
+   "type": "word",
+   "start": 0.047,
+   "end": 0.073
+  },
+  {
+   "text": "এইটা",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.4
+  },
+  {
+   "text": "খেলনা",
+   "type": "word",
+   "start": 0.48,
+   "end": 0.88
+  },
+  {
+   "text": "না,",
+   "type": "word",
+   "start": 0.92,
+   "end": 1.2
+  },
+  {
+   "text": "জঞ্জাল!",
+   "type": "word",
+   "start": 1.36,
+   "end": 2.24
+  },
+  {
+   "text": "এইটা",
+   "type": "word",
+   "start": 2.28,
+   "end": 2.48
+  },
+  {
+   "text": "আমাদের",
+   "type": "word",
+   "start": 2.56,
+   "end": 2.88
+  },
+  {
+   "text": "নির্মল",
+   "type": "word",
+   "start": 2.96,
+   "end": 3.36
+  },
+  {
+   "text": "বাতাসের",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.92
+  },
+  {
+   "text": "প্রতীক!",
+   "type": "word",
+   "start": 3.947,
+   "end": 4.64
+  }
+ ],
+ "09": [
+  {
+   "text": "[determined]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.128
+  },
+  {
+   "text": "মনে",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "text": "রাইখো,",
+   "type": "word",
+   "start": 0.44,
+   "end": 1.2
+  },
+  {
+   "text": "যখনই",
+   "type": "word",
+   "start": 1.36,
+   "end": 1.76
+  },
+  {
+   "text": "কেউ",
+   "type": "word",
+   "start": 1.787,
+   "end": 1.92
+  },
+  {
+   "text": "প্লাস্টিক",
+   "type": "word",
+   "start": 2.0,
+   "end": 2.32
+  },
+  {
+   "text": "ফেলা",
+   "type": "word",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "text": "বন্ধ",
+   "type": "word",
+   "start": 2.68,
+   "end": 2.96
+  },
+  {
+   "text": "করে,",
+   "type": "word",
+   "start": 3.04,
+   "end": 3.52
+  },
+  {
+   "text": "পুনর্ব্যবহার",
+   "type": "word",
+   "start": 3.56,
+   "end": 4.24
+  },
+  {
+   "text": "করে",
+   "type": "word",
+   "start": 4.28,
+   "end": 4.56
+  },
+  {
+   "text": "আর",
+   "type": "word",
+   "start": 4.6,
+   "end": 4.8
+  },
+  {
+   "text": "চারপাশ",
+   "type": "word",
+   "start": 4.84,
+   "end": 5.36
+  },
+  {
+   "text": "পরিষ্কার",
+   "type": "word",
+   "start": 5.4,
+   "end": 5.8
+  },
+  {
+   "text": "রাখে—তখনই",
+   "type": "word",
+   "start": 5.84,
+   "end": 6.96
+  },
+  {
+   "text": "আমরা",
+   "type": "word",
+   "start": 7.0,
+   "end": 7.36
+  },
+  {
+   "text": "আরও",
+   "type": "word",
+   "start": 7.4,
+   "end": 7.6
+  },
+  {
+   "text": "শক্তিশালী",
+   "type": "word",
+   "start": 7.68,
+   "end": 8.16
+  },
+  {
+   "text": "হই!",
+   "type": "word",
+   "start": 8.2,
+   "end": 8.64
+  }
+ ],
+ "10": [
+  {
+   "text": "[deep",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.034
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.046,
+   "end": 0.069
+  },
+  {
+   "text": "[trembling",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.149
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.171,
+   "end": 0.217
+  },
+  {
+   "text": "আহ!",
+   "type": "word",
+   "start": 0.24,
+   "end": 1.0
+  },
+  {
+   "text": "না!",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.88
+  },
+  {
+   "text": "এই",
+   "type": "word",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "text": "নির্মল",
+   "type": "word",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "text": "বাতাস",
+   "type": "word",
+   "start": 2.92,
+   "end": 3.32
+  },
+  {
+   "text": "না!",
+   "type": "word",
+   "start": 3.36,
+   "end": 3.84
+  },
+  {
+   "text": "[shouting]",
+   "type": "word",
+   "start": 4.08,
+   "end": 4.144
+  },
+  {
+   "text": "আমার",
+   "type": "word",
+   "start": 4.16,
+   "end": 4.4
+  },
+  {
+   "text": "বোতল!",
+   "type": "word",
+   "start": 4.48,
+   "end": 5.08
+  },
+  {
+   "text": "আমার",
+   "type": "word",
+   "start": 5.28,
+   "end": 5.52
+  },
+  {
+   "text": "পলিথিন!",
+   "type": "word",
+   "start": 5.6,
+   "end": 6.28
+  },
+  {
+   "text": "থামো",
+   "type": "word",
+   "start": 6.48,
+   "end": 6.693
+  },
+  {
+   "text": "তোমরা!",
+   "type": "word",
+   "start": 6.72,
+   "end": 7.36
+  }
+ ],
+ "11": [
+  {
+   "text": "[dramatically]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.067
+  },
+  {
+   "text": "চোখ",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "text": "খুইলা",
+   "type": "word",
+   "start": 0.36,
+   "end": 0.56
+  },
+  {
+   "text": "দেখো,",
+   "type": "word",
+   "start": 0.64,
+   "end": 1.28
+  },
+  {
+   "text": "জঞ্জাল!",
+   "type": "word",
+   "start": 1.36,
+   "end": 2.4
+  },
+  {
+   "text": "একবার",
+   "type": "word",
+   "start": 2.48,
+   "end": 2.88
+  },
+  {
+   "text": "ব্যবহারের",
+   "type": "word",
+   "start": 2.9,
+   "end": 3.36
+  },
+  {
+   "text": "প্লাস্টিক",
+   "type": "word",
+   "start": 3.38,
+   "end": 3.76
+  },
+  {
+   "text": "ছাড়াও",
+   "type": "word",
+   "start": 3.84,
+   "end": 4.2
+  },
+  {
+   "text": "আমরা",
+   "type": "word",
+   "start": 4.24,
+   "end": 4.4
+  },
+  {
+   "text": "বাঁচতে",
+   "type": "word",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "text": "পারি।",
+   "type": "word",
+   "start": 4.8,
+   "end": 5.36
+  },
+  {
+   "text": "আমাদের",
+   "type": "word",
+   "start": 5.4,
+   "end": 5.68
+  },
+  {
+   "text": "আছে",
+   "type": "word",
+   "start": 5.72,
+   "end": 6.08
+  },
+  {
+   "text": "পাটের",
+   "type": "word",
+   "start": 6.107,
+   "end": 6.48
+  },
+  {
+   "text": "ব্যাগ,",
+   "type": "word",
+   "start": 6.52,
+   "end": 7.04
+  },
+  {
+   "text": "কাপড়ের",
+   "type": "word",
+   "start": 7.08,
+   "end": 7.52
+  },
+  {
+   "text": "থলে,",
+   "type": "word",
+   "start": 7.6,
+   "end": 8.08
+  },
+  {
+   "text": "স্টিলের",
+   "type": "word",
+   "start": 8.12,
+   "end": 8.56
+  },
+  {
+   "text": "বোতল—আর",
+   "type": "word",
+   "start": 8.6,
+   "end": 9.52
+  },
+  {
+   "text": "আমাদের",
+   "type": "word",
+   "start": 9.56,
+   "end": 9.92
+  },
+  {
+   "text": "যত্নশীল",
+   "type": "word",
+   "start": 10.0,
+   "end": 10.56
+  },
+  {
+   "text": "দুইটা",
+   "type": "word",
+   "start": 10.6,
+   "end": 10.88
+  },
+  {
+   "text": "হাত!",
+   "type": "word",
+   "start": 10.96,
+   "end": 11.6
+  }
+ ],
+ "12": [
+  {
+   "text": "[excited]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.036
+  },
+  {
+   "text": "[shouting]",
+   "type": "word",
+   "start": 0.044,
+   "end": 0.073
+  },
+  {
+   "text": "হুররে!",
+   "type": "word",
+   "start": 0.08,
+   "end": 0.92
+  },
+  {
+   "text": "জিতে",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.4
+  },
+  {
+   "text": "গেছি!",
+   "type": "word",
+   "start": 1.44,
+   "end": 2.08
+  }
+ ],
+ "13": [
+  {
+   "text": "[curious]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.196
+  },
+  {
+   "text": "[childlike",
+   "type": "word",
+   "start": 0.213,
+   "end": 0.249
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.267,
+   "end": 0.302
+  },
+  {
+   "text": "দাদি,",
+   "type": "word",
+   "start": 0.32,
+   "end": 1.0
+  },
+  {
+   "text": "দীপ্তি",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "text": "কি",
+   "type": "word",
+   "start": 1.64,
+   "end": 1.76
+  },
+  {
+   "text": "সত্যিই",
+   "type": "word",
+   "start": 1.84,
+   "end": 2.32
+  },
+  {
+   "text": "আছে?",
+   "type": "word",
+   "start": 2.4,
+   "end": 3.2
+  },
+  {
+   "text": "আমিও",
+   "type": "word",
+   "start": 3.28,
+   "end": 3.6
+  },
+  {
+   "text": "কি",
+   "type": "word",
+   "start": 3.64,
+   "end": 3.84
+  },
+  {
+   "text": "ওর",
+   "type": "word",
+   "start": 3.92,
+   "end": 4.0
+  },
+  {
+   "text": "মতো",
+   "type": "word",
+   "start": 4.08,
+   "end": 4.24
+  },
+  {
+   "text": "একটা",
+   "type": "word",
+   "start": 4.28,
+   "end": 4.56
+  },
+  {
+   "text": "চরকা",
+   "type": "word",
+   "start": 4.64,
+   "end": 4.92
+  },
+  {
+   "text": "বানাইতে",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.36
+  },
+  {
+   "text": "পারি?",
+   "type": "word",
+   "start": 5.413,
+   "end": 6.0
+  }
+ ],
+ "14": [
+  {
+   "text": "[warmly]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.18
+  },
+  {
+   "text": "[elderly",
+   "type": "word",
+   "start": 0.187,
+   "end": 0.207
+  },
+  {
+   "text": "voice]",
+   "type": "word",
+   "start": 0.213,
+   "end": 0.227
+  },
+  {
+   "text": "শুদ্ধ",
+   "type": "word",
+   "start": 0.233,
+   "end": 0.64
+  },
+  {
+   "text": "একদম",
+   "type": "word",
+   "start": 0.72,
+   "end": 1.12
+  },
+  {
+   "text": "ঠিকই",
+   "type": "word",
+   "start": 1.2,
+   "end": 1.52
+  },
+  {
+   "text": "বলছে।",
+   "type": "word",
+   "start": 1.6,
+   "end": 2.48
+  },
+  {
+   "text": "পলিথিন",
+   "type": "word",
+   "start": 2.56,
+   "end": 2.96
+  },
+  {
+   "text": "আসার",
+   "type": "word",
+   "start": 3.0,
+   "end": 3.36
+  },
+  {
+   "text": "বহু",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.68
+  },
+  {
+   "text": "আগে",
+   "type": "word",
+   "start": 3.76,
+   "end": 4.0
+  },
+  {
+   "text": "থেইকাই",
+   "type": "word",
+   "start": 4.04,
+   "end": 4.32
+  },
+  {
+   "text": "তো",
+   "type": "word",
+   "start": 4.4,
+   "end": 4.72
+  },
+  {
+   "text": "আমাদের",
+   "type": "word",
+   "start": 4.8,
+   "end": 5.12
+  },
+  {
+   "text": "মা-বোনেরা",
+   "type": "word",
+   "start": 5.16,
+   "end": 6.0
+  },
+  {
+   "text": "বাজারে",
+   "type": "word",
+   "start": 6.08,
+   "end": 6.48
+  },
+  {
+   "text": "পাটের",
+   "type": "word",
+   "start": 6.52,
+   "end": 6.88
+  },
+  {
+   "text": "ব্যাগ",
+   "type": "word",
+   "start": 6.907,
+   "end": 7.12
+  },
+  {
+   "text": "নিয়া",
+   "type": "word",
+   "start": 7.2,
+   "end": 7.36
+  },
+  {
+   "text": "যাইতো।",
+   "type": "word",
+   "start": 7.4,
+   "end": 8.08
+  }
+ ],
+ "15": [
+  {
+   "text": "[warmly]",
+   "type": "word",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "text": "শুদ্ধ",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.64
+  },
+  {
+   "text": "আর",
+   "type": "word",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "text": "দীপ্তি",
+   "type": "word",
+   "start": 0.92,
+   "end": 1.24
+  },
+  {
+   "text": "তো",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "আমাদের",
+   "type": "word",
+   "start": 1.48,
+   "end": 1.84
+  },
+  {
+   "text": "সবার",
+   "type": "word",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "text": "মনের",
+   "type": "word",
+   "start": 2.28,
+   "end": 2.48
+  },
+  {
+   "text": "ভেতরেই",
+   "type": "word",
+   "start": 2.56,
+   "end": 2.96
+  },
+  {
+   "text": "থাকে!",
+   "type": "word",
+   "start": 3.04,
+   "end": 3.84
+  },
+  {
+   "text": "আমরা",
+   "type": "word",
+   "start": 3.88,
+   "end": 4.16
+  },
+  {
+   "text": "যখনই",
+   "type": "word",
+   "start": 4.24,
+   "end": 4.72
+  },
+  {
+   "text": "পলিথিনকে",
+   "type": "word",
+   "start": 4.76,
+   "end": 5.36
+  },
+  {
+   "text": "'না'",
+   "type": "word",
+   "start": 5.4,
+   "end": 5.6
+  },
+  {
+   "text": "কমু,",
+   "type": "word",
+   "start": 5.68,
+   "end": 6.32
+  },
+  {
+   "text": "নিজের",
+   "type": "word",
+   "start": 6.36,
+   "end": 6.72
+  },
+  {
+   "text": "ব্যাগ",
+   "type": "word",
+   "start": 6.74,
+   "end": 6.96
+  },
+  {
+   "text": "সাথে",
+   "type": "word",
+   "start": 7.04,
+   "end": 7.28
+  },
+  {
+   "text": "রাখুম",
+   "type": "word",
+   "start": 7.32,
+   "end": 7.6
+  },
+  {
+   "text": "আর",
+   "type": "word",
+   "start": 7.92,
+   "end": 8.16
+  },
+  {
+   "text": "ময়লা",
+   "type": "word",
+   "start": 8.2,
+   "end": 8.56
+  },
+  {
+   "text": "নির্দিষ্ট",
+   "type": "word",
+   "start": 8.6,
+   "end": 9.12
+  },
+  {
+   "text": "ঝুড়িতে",
+   "type": "word",
+   "start": 9.147,
+   "end": 9.52
+  },
+  {
+   "text": "ফালামু—তখনই",
+   "type": "word",
+   "start": 9.547,
+   "end": 10.88
+  },
+  {
+   "text": "জঞ্জাল",
+   "type": "word",
+   "start": 10.96,
+   "end": 11.44
+  },
+  {
+   "text": "চিরদিনের",
+   "type": "word",
+   "start": 11.52,
+   "end": 12.08
+  },
+  {
+   "text": "জন্য",
+   "type": "word",
+   "start": 12.12,
+   "end": 12.4
+  },
+  {
+   "text": "দূর",
+   "type": "word",
+   "start": 12.48,
+   "end": 12.64
+  },
+  {
+   "text": "হইয়া",
+   "type": "word",
+   "start": 12.72,
+   "end": 12.92
+  },
+  {
+   "text": "যাইবো।",
+   "type": "word",
+   "start": 12.96,
+   "end": 13.6
+  }
+ ]
+}
