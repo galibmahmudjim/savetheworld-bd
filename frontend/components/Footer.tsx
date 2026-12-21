@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { NavItem, SiteResource, SiteSocial } from "@/lib/api";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 /**
  * Site footer.
@@ -63,16 +64,20 @@ function SocialRow({ label, imageUrl, href }: SiteSocial) {
 }
 
 type Props = {
+  locale: Locale;
   navigation: readonly NavItem[];
   site: SiteResource;
 };
 
-const Footer = ({ navigation, site }: Props) => (
+const Footer = ({ navigation, site, locale }: Props) => {
+  const t = getDictionary(locale);
+
+  return (
   <footer className="site-footer">
     <div className="site-footer__inner">
       <div className="site-footer__grid">
         <nav aria-label="Footer">
-          <h2 className="site-footer__head">Explore</h2>
+          <h2 className="site-footer__head">{t.footer.explore}</h2>
           <ul className="site-footer__list">
             {navigation.map((item) => (
               <li key={item.href}>
@@ -85,7 +90,7 @@ const Footer = ({ navigation, site }: Props) => (
         </nav>
 
         <div>
-          <h2 className="site-footer__head">Contact</h2>
+          <h2 className="site-footer__head">{t.footer.contact}</h2>
           <address className="site-footer__address">
             <a
               href={`mailto:${site.contact.email}`}
@@ -93,13 +98,13 @@ const Footer = ({ navigation, site }: Props) => (
             >
               {site.contact.email}
             </a>
-            <p className="mt-2 mb-0">{site.contact.department}</p>
-            <p className="mb-0">{site.contact.institution}</p>
+            <p className="mt-2 mb-0">{t.footer.department}</p>
+            <p className="mb-0">{t.footer.institution}</p>
           </address>
         </div>
 
         <div>
-          <h2 className="site-footer__head">Follow</h2>
+          <h2 className="site-footer__head">{t.footer.follow}</h2>
           <ul className="site-footer__list">
             {site.social.map((social) => (
               <SocialRow key={social.label} {...social} />
@@ -108,9 +113,10 @@ const Footer = ({ navigation, site }: Props) => (
         </div>
       </div>
 
-      <p className="site-footer__legal">&copy;2023 {site.name}, Bangladesh</p>
-    </div>
-  </footer>
-);
+      <p className="site-footer__legal">&copy;2023 {t.footer.rights}</p>
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;

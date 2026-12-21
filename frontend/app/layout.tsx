@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
-import Headers from "@/components/header";
-import NavTab from "@/components/navtab";
-import Footer from "@/components/Footer";
-import Providers from "@/components/Providers";
-import { getNavigation, getSite, listImages } from "@/lib/api";
+import { getSite } from "@/lib/api";
 
 /*
   Both families are self-hosted by next/font instead of being pulled from
@@ -68,23 +64,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({
+/**
+ * Document shell only.
+ *
+ * The header, navigation and footer moved into `app/[locale]/layout.tsx`: up
+ * here they render outside LocaleProvider, so the Bangla pages were served
+ * with an English header.
+ */
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  /*
-    Three requests for the whole app, each cached by Next.js for
-    `API_REVALIDATE_SECONDS`. The image catalog is fetched here rather than per
-    figure so no individual image waits on the network to learn its alt text or
-    intrinsic size, and every page shares one copy.
-  */
-  const [images, navigation, site] = await Promise.all([
-    listImages(),
-    getNavigation(),
-    getSite(),
-  ]);
-
   return (
     <html lang="en" className={`${inter.variable} ${sourceSans.variable}`}>
       <head>
@@ -112,29 +103,7 @@ export default async function RootLayout({
         />
       </head>
 
-      <body className="homepage-layout">
-        <Providers images={images}>
-          {/*
-            These two elements are in-flow spacers that hold the place of the
-            fixed .header and .nav-container. Their heights must match the
-            chrome tokens exactly, or content slides underneath the navigation.
-          */}
-          <header className="w-full" style={{ height: "var(--header-h)" }}>
-            <Headers site={site} />
-          </header>
-          <nav style={{ height: "var(--nav-h)" }}>
-            <NavTab items={navigation} />
-          </nav>
-
-          <div className="background-container" aria-hidden="true">
-            <div className="background" />
-          </div>
-
-          <main className="site-main pt-4">{children}</main>
-
-          <Footer navigation={navigation} site={site} />
-        </Providers>
-      </body>
+      <body className="homepage-layout">{children}</body>
     </html>
   );
 }

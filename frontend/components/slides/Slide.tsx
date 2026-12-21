@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import "@/styles/slides.css";
 import { useRouter } from "next/navigation";
+import { localePath } from "@/lib/i18n";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { IoIosArrowForward } from "react-icons/io";
 import SlideFigure, { type SlideImage } from "./SlideFigure";
 
@@ -42,20 +44,21 @@ export default function Slide({
   bullets,
   children,
   readMoreHref,
-  readMoreLabel = "Read more",
+  readMoreLabel,
   imageInterval,
   priority,
   naturalFigure,
 }: Props) {
   const router = useRouter();
+  const { locale, t } = useLocale();
 
   const readMore = readMoreHref ? (
     <button
       type="button"
       className="slide__more"
-      onClick={() => router.push(readMoreHref)}
+      onClick={() => router.push(localePath(locale, readMoreHref))}
     >
-      {readMoreLabel}
+      {readMoreLabel ?? t.common.readMore}
       <IoIosArrowForward aria-hidden="true" />
     </button>
   ) : null;

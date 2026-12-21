@@ -1,18 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/locales";
 
 /**
- * Keeps links to the old route names working.
+ * Two jobs, in order.
  *
- * The routes were renamed from mixed-case folder names (`/Main`, `/FAQ`,
- * `/Kidscorner1`, `/Facts&Figs`) to lowercase hyphenated paths. Anything
- * already published — a bookmark, a shared link, a search result — must still
- * land in the right place.
+ * 1. Redirect the old mixed-case route names permanently. The routes were
+ *    renamed to lowercase hyphenated paths, and anything already published —
+ *    a bookmark, a shared link, a search result — must still land correctly.
  *
- * This is middleware rather than a `redirects()` entry in next.config.mjs
- * because `source` there is matched case-insensitively: a rule from "/Main" to
- * "/main" also matches "/main" and redirects it to itself, so every renamed
- * route returned 308 forever. An exact `Map` lookup is case-sensitive, so
- * "/main" simply misses and is served normally.
+ *    This cannot live in `redirects()` in next.config.mjs: `source` there is
+ *    matched case-insensitively, so a rule from "/Main" to "/main" also
+ *    matches "/main" and sends it back to itself. An exact Map lookup is
+ *    case-sensitive, so the new path simply misses.
+ *
+ * 2. Rewrite unprefixed paths onto the default locale. The route tree lives
+ *    under `app/[locale]`, but English is published without a prefix, so
+ *    `/main` is rewritten to `/en/main` while `/bn/main` passes through. A
+ *    rewrite, not a redirect: the visitor's URL stays clean.
  */
 const RENAMED = new Map<string, string>([
   ["/Main", "/main"],
@@ -25,23 +29,36 @@ const RENAMED = new Map<string, string>([
   ["/Kidscorner1/Alternatives", "/kids/alternatives"],
 ]);
 
+function hasLocalePrefix(pathname: string): boolean {
+  return LOCALES.some(
+    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
+  );
+}
+
 export function middleware(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
 
-  const target = RENAMED.get(pathname);
-  if (target) {
-    const url = new URL(`${target}${search}`, request.url);
-    // 308 keeps the method and tells crawlers the move is permanent.
-    return NextResponse.redirect(url, 308);
+  const renamed = RENAMED.get(pathname);
+  if (renamed) {
+    // 308 keeps the method and marks the move permanent for crawlers.
+    return NextResponse.redirect(new URL(`${renamed}${search}`, request.url), 308);
   }
 
-  return NextResponse.next();
+  if (hasLocalePrefix(pathname)) {
+    return NextResponse.next();
+  }
+
+  const url = request.nextUrl.clone();
+  url.pathname = `/${DEFAULT_LOCALE}${pathname}`;
+  return NextResponse.rewrite(url);
 }
 
 export const config = {
   /*
-    Skip the API proxy, Next's own assets and static files. Without this the
-    middleware would run on every image request for no reason.
+    Skip the API proxy, Next's own assets and anything served from public/.
+    Without this every image request would pay for a middleware invocation.
   */
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|images|font).*)"],
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico|images|font|kids-story).*)",
+  ],
 };

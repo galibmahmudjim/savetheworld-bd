@@ -1,0 +1,5 @@
+/*
+  The /Main deck. Shared rules and tokens live in styles/slides.css; only the
+  per-deck overrides belong here.
+*/
+@import "../../../styles/slides.css";
